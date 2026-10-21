@@ -388,7 +388,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .demo-panel {
   --panel-pad: clamp(14px, 1.6cqw, 26px);
   --panel-pad-y: clamp(26px, 3cqw, 40px);
-  --copy-column: clamp(400px, 40cqw, 440px);
+  --copy-column: clamp(430px, 42cqw, 460px);
   --panel-gap: clamp(14px, 1.8cqw, 26px);
   --story-shift: calc(50cqw - var(--panel-pad) - (var(--copy-column) / 2));
   position: relative;
@@ -496,19 +496,19 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .demo-copy h3 {
   margin: 0;
   color: var(--blue-dark);
-  font-size: clamp(38px, 3.5cqw, 46px);
+  font-size: clamp(42px, 3.8cqw, 50px);
   font-weight: 700;
   letter-spacing: -.035em;
   line-height: 1.08;
 }
 
-#demo-q2 .demo-copy h3 { font-size: clamp(36px, 3.3cqw, 44px); }
+#demo-q2 .demo-copy h3 { font-size: clamp(40px, 3.6cqw, 47px); }
 
 .demo-question {
   max-width: 100%;
   margin: 0 0 30px;
   color: #292e37;
-  font-size: clamp(34px, 3.15cqw, 40px);
+  font-size: clamp(38px, 3.5cqw, 44px);
   font-weight: 650;
   letter-spacing: -.025em;
   line-height: 1.18;
@@ -517,7 +517,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
   max-width: 36ch;
   margin: 15px 0 0;
   color: #525a66;
-  font-size: clamp(17px, 1.55cqw, 20px);
+  font-size: clamp(18px, 1.65cqw, 21px);
   line-height: 1.55;
 }
 .demo-visual {
@@ -673,7 +673,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
 .interaction-demo {
   position: relative;
-  width: min(100%, 620px);
+  width: min(94%, 590px);
   height: min(500px, 100%);
   margin-inline: auto;
   display: block;

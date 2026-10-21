@@ -150,6 +150,27 @@ section h2 {
   border: 1px solid #d9dce2;
 }
 
+.pointcloud-scenes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: -18px 0 18px;
+}
+.pointcloud-scenes button {
+  padding: 7px 15px;
+  color: #6b717b;
+  background: #fff;
+  border: 1px solid #d9dce2;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+.pointcloud-scenes button:hover,
+.pointcloud-scenes button:focus-visible { color: var(--blue-dark); border-color: var(--blue); outline: none; }
+.pointcloud-scenes button[aria-pressed="true"] { color: #fff; background: var(--blue-dark); border-color: var(--blue-dark); }
+
 .pointcloud-canvas-wrap {
   position: relative;
   height: clamp(600px, 54vw, 730px);
@@ -264,12 +285,13 @@ section h2 {
 }
 
 .pointcloud-input-strip {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  display: flex;
   gap: 8px;
 }
 
 .pointcloud-input-strip figure {
+  flex: 1 1 0;
+  min-width: 0;
   aspect-ratio: 2 / 1;
   margin: 0;
   overflow: hidden;

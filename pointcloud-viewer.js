@@ -7,7 +7,20 @@
   const loadingText = loading?.querySelector('span');
   const error = root.querySelector('[data-pointcloud-error]');
   const resetButton = root.querySelector('[data-pointcloud-reset]');
-  const manifestUrl = root.dataset.manifest;
+  const sceneButtons = [...document.querySelectorAll('[data-pointcloud-scene]')];
+  const panelLabels = [...root.querySelectorAll('.pointcloud-labels span')];
+  const inputStrip = root.querySelector('[data-pointcloud-input-strip]');
+  const inputCount = root.querySelector('[data-pointcloud-input-count]');
+  const sceneCaption = root.querySelector('[data-pointcloud-scene-caption]');
+  let manifestUrl = root.dataset.manifest;
+  let currentScene = root.dataset.scene || 'Sun Temple';
+  const requestedScene = new URLSearchParams(window.location.search).get('scene');
+  const requestedSceneButton = sceneButtons.find((button) => button.dataset.sceneKey === requestedScene);
+  if (requestedSceneButton) {
+    manifestUrl = requestedSceneButton.dataset.manifest || manifestUrl;
+    currentScene = requestedSceneButton.dataset.scene || currentScene;
+    sceneButtons.forEach((button) => button.setAttribute('aria-pressed', String(button === requestedSceneButton)));
+  }
 
   const gl = canvas.getContext('webgl2', {
     alpha: false,
@@ -52,6 +65,7 @@
   let loaded = false;
   let renderQueued = false;
   let drag = null;
+  let sceneRequest = 0;
 
   const vertexSource = `
     attribute vec3 aPosition;
@@ -242,7 +256,26 @@
   }
 
   function updateLoading(completed, total) {
-    if (loadingText) loadingText.textContent = `Loading Sun Temple · ${completed} / ${total}`;
+    if (loadingText) loadingText.textContent = `Loading ${currentScene} · ${completed} / ${total}`;
+  }
+
+  function updateSceneMetadata(manifest, baseUrl) {
+    panelLabels.forEach((label, index) => {
+      label.textContent = manifest.methods[index]?.label || '';
+    });
+    if (sceneCaption) sceneCaption.textContent = `${manifest.scene} · ${manifest.dataset || ''}`.replace(/ · $/, '');
+    if (inputCount) inputCount.textContent = `${manifest.inputViews.length} input observations`;
+    if (!inputStrip) return;
+    inputStrip.replaceChildren(...manifest.inputViews.map((view, index) => {
+      const figure = document.createElement('figure');
+      const image = document.createElement('img');
+      image.src = new URL(view, baseUrl).href;
+      image.alt = `${manifest.scene} input view ${index + 1}`;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      figure.append(image);
+      return figure;
+    }));
   }
 
   async function fetchCloud(baseUrl, method, completed, total) {
@@ -274,21 +307,49 @@
       viewLocation = gl.getUniformLocation(program, 'uView');
       pointSizeLocation = gl.getUniformLocation(program, 'uPointSize');
 
-      const manifestResponse = await fetch(manifestUrl);
+      await loadScene(manifestUrl, currentScene);
+    } catch (reason) {
+      console.error('Point-cloud viewer failed:', reason);
+      loading?.classList.add('is-complete');
+      if (error) error.hidden = false;
+      root.dataset.loaded = 'error';
+    }
+  }
+
+  async function loadScene(nextManifestUrl, sceneName) {
+    const request = ++sceneRequest;
+    currentScene = sceneName;
+    loaded = false;
+    root.dataset.loaded = 'loading';
+    error?.setAttribute('hidden', '');
+    loading?.classList.remove('is-complete');
+
+    try {
+      const manifestResponse = await fetch(nextManifestUrl);
       if (!manifestResponse.ok) throw new Error(`Manifest: HTTP ${manifestResponse.status}`);
       const manifest = await manifestResponse.json();
-      const baseUrl = new URL(manifestUrl, window.location.href);
+      const baseUrl = new URL(nextManifestUrl, window.location.href);
       const completed = { count: 0 };
       updateLoading(0, manifest.methods.length);
-      clouds = await Promise.all(
+      const nextClouds = await Promise.all(
         manifest.methods.map((method) => fetchCloud(baseUrl, method, completed, manifest.methods.length))
       );
+      if (request !== sceneRequest) {
+        nextClouds.forEach((cloud) => gl.deleteBuffer(cloud.buffer));
+        return;
+      }
+      clouds.forEach((cloud) => gl.deleteBuffer(cloud.buffer));
+      clouds = nextClouds;
+      manifestUrl = nextManifestUrl;
+      root.dataset.scene = sceneName;
+      updateSceneMetadata(manifest, baseUrl);
       loaded = true;
       root.dataset.loaded = 'true';
       loading?.classList.add('is-complete');
-      requestDraw();
+      resetCamera();
     } catch (reason) {
-      console.error('Point-cloud viewer failed:', reason);
+      if (request !== sceneRequest) return;
+      console.error('Point-cloud scene failed:', reason);
       loading?.classList.add('is-complete');
       if (error) error.hidden = false;
       root.dataset.loaded = 'error';
@@ -351,10 +412,22 @@
   canvas.addEventListener('dblclick', resetCamera);
   resetButton?.addEventListener('click', resetCamera);
 
+  sceneButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const nextManifest = button.dataset.manifest;
+      const nextScene = button.dataset.scene;
+      if (!nextManifest || !nextScene || nextManifest === manifestUrl) return;
+      sceneButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      loadScene(nextManifest, nextScene);
+    });
+  });
+
   const resizeObserver = new ResizeObserver(() => requestDraw());
   resizeObserver.observe(canvas);
 
-  if ('IntersectionObserver' in window) {
+  if (requestedScene) {
+    initialize();
+  } else if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="R0 is a camera-agnostic feed-forward 3D reconstruction model for arbitrary central cameras.">
   <title>R0: Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</title>
-  <link rel="stylesheet" href="styles.css?v=20261021-41">
+  <link rel="stylesheet" href="styles.css?v=20261021-42">
 </head>
 <body>
   <main>
@@ -206,7 +206,11 @@
         <h2 id="visualization-title">INTERACTIVE VISUALIZATION</h2>
         <p>Drag to rotate · Scroll to zoom · Right-drag to pan · Double-click to reset</p>
       </div>
-      <div class="pointcloud-viewer reveal" data-pointcloud-viewer data-manifest="assets/pointclouds/sun-temple/manifest.json?v=20261021-5">
+      <div class="pointcloud-scenes reveal" aria-label="Interactive visualization scenes">
+        <button type="button" aria-pressed="true" data-pointcloud-scene data-scene-key="sun-temple" data-manifest="assets/pointclouds/sun-temple/manifest.json?v=20261021-5" data-scene="Sun Temple · OB3D">Sun Temple · OB3D</button>
+        <button type="button" aria-pressed="false" data-pointcloud-scene data-scene-key="eth3d-office" data-manifest="assets/pointclouds/eth3d-office/manifest.json?v=20261021-1" data-scene="Office · ETH3D">Office · ETH3D</button>
+      </div>
+      <div class="pointcloud-viewer reveal" data-pointcloud-viewer data-manifest="assets/pointclouds/sun-temple/manifest.json?v=20261021-5" data-scene="Sun Temple · OB3D">
         <div class="pointcloud-canvas-wrap">
           <canvas data-pointcloud-canvas tabindex="0" aria-label="Synchronized interactive comparison of four Sun Temple point-cloud reconstructions"></canvas>
           <div class="pointcloud-labels" aria-hidden="true">
@@ -221,12 +225,12 @@
           </div>
           <p class="pointcloud-error" data-pointcloud-error hidden>Interactive visualization is unavailable in this browser.</p>
         </div>
-        <div class="pointcloud-inputs">
-          <div class="pointcloud-inputs-heading">
-            <strong>INPUT VIEWS</strong>
-            <span>8 panoramic observations</span>
-          </div>
-          <div class="pointcloud-input-strip">
+          <div class="pointcloud-inputs">
+            <div class="pointcloud-inputs-heading">
+              <strong>INPUT VIEWS</strong>
+              <span data-pointcloud-input-count>8 panoramic observations</span>
+            </div>
+          <div class="pointcloud-input-strip" data-pointcloud-input-strip>
             <figure><img src="assets/pointclouds/sun-temple/inputs/0000.webp?v=20261021-5" alt="Sun Temple input view 1" loading="lazy" decoding="async"></figure>
             <figure><img src="assets/pointclouds/sun-temple/inputs/0001.webp?v=20261021-5" alt="Sun Temple input view 2" loading="lazy" decoding="async"></figure>
             <figure><img src="assets/pointclouds/sun-temple/inputs/0002.webp?v=20261021-5" alt="Sun Temple input view 3" loading="lazy" decoding="async"></figure>
@@ -238,7 +242,7 @@
           </div>
         </div>
         <div class="pointcloud-footer">
-          <span><i></i> Sun Temple · OB3D</span>
+          <span><i></i> <b data-pointcloud-scene-caption>Sun Temple · OB3D</b></span>
           <button type="button" data-pointcloud-reset>Reset view</button>
         </div>
       </div>
@@ -359,7 +363,7 @@
     </section>
   </main>
   <footer>R0 · Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</footer>
-  <script src="pointcloud-viewer.js?v=20261021-3"></script>
+  <script src="pointcloud-viewer.js?v=20261021-4"></script>
   <script src="script.js?v=20261021-7"></script>
 </body>
 </html>

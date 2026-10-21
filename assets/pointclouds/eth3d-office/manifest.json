@@ -1,0 +1,120 @@
+{
+  "scene": "Office",
+  "dataset": "ETH3D",
+  "pointBudget": 320000,
+  "normalization": "per-method robust fit (0.5–99.5 percentile)",
+  "methods": [
+    {
+      "label": "VGGT",
+      "file": "vggt.bin",
+      "source": "vggt.ply",
+      "pointCount": 219841,
+      "ours": false,
+      "normalization": {
+        "center": [
+          0.08960682153701782,
+          -0.1384219527244568,
+          0.7994579672813416
+        ],
+        "scale": 0.8096430897712708,
+        "robustLow": [
+          -0.6853683590888977,
+          -0.9480650424957275,
+          0.08725797384977341
+        ],
+        "robustHigh": [
+          0.8645820021629333,
+          0.671221137046814,
+          1.511657953262329
+        ]
+      }
+    },
+    {
+      "label": "Pi3",
+      "file": "pi3.bin",
+      "source": "pi3.ply",
+      "pointCount": 276287,
+      "ours": false,
+      "normalization": {
+        "center": [
+          0.315640926361084,
+          -0.07756960391998291,
+          -0.058360755443573
+        ],
+        "scale": 1.158069372177124,
+        "robustLow": [
+          -0.6412355899810791,
+          -1.235638976097107,
+          -1.1802674531936646
+        ],
+        "robustHigh": [
+          1.272517442703247,
+          1.0804997682571411,
+          1.0635459423065186
+        ]
+      }
+    },
+    {
+      "label": "VGGT-Ω",
+      "file": "vggt-omega.bin",
+      "source": "vggt-omega.ply",
+      "pointCount": 320000,
+      "ours": false,
+      "normalization": {
+        "center": [
+          0.041519492864608765,
+          -0.08921459317207336,
+          0.5625026226043701
+        ],
+        "scale": 0.7190240621566772,
+        "robustLow": [
+          -0.6481302976608276,
+          -0.7206078171730042,
+          -0.15652145445346832
+        ],
+        "robustHigh": [
+          0.7311692833900452,
+          0.5421786308288574,
+          1.2815266847610474
+        ]
+      }
+    },
+    {
+      "label": "R0",
+      "file": "r0.bin",
+      "source": "r0.ply",
+      "pointCount": 146153,
+      "ours": true,
+      "normalization": {
+        "center": [
+          0.06799918413162231,
+          -0.11792993545532227,
+          0.5724942684173584
+        ],
+        "scale": 0.736454963684082,
+        "robustLow": [
+          -0.5970816016197205,
+          -0.7907648086547852,
+          -0.16396073997020721
+        ],
+        "robustHigh": [
+          0.7330799698829651,
+          0.5549049377441406,
+          1.3089492321014404
+        ]
+      }
+    }
+  ],
+  "inputViews": [
+    "inputs/0000.webp",
+    "inputs/0001.webp",
+    "inputs/0002.webp",
+    "inputs/0003.webp",
+    "inputs/0004.webp",
+    "inputs/0005.webp",
+    "inputs/0006.webp",
+    "inputs/0007.webp",
+    "inputs/0008.webp",
+    "inputs/0009.webp"
+  ]
+}

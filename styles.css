@@ -860,6 +860,7 @@ summary::-webkit-details-marker { display: none; }
 /* Results */
 .results-section { padding-top: 70px; }
 .results-section > .section-heading { margin-bottom: 48px; }
+.results-section > .section-heading p { max-width: none; }
 
 .key-results {
   display: grid;

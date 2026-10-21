@@ -995,7 +995,7 @@ body:has(.qualitative-lightbox[open]) { overflow: hidden; }
 .results-nav button[aria-selected="true"]::after { opacity: 1; transform: scaleX(1); }
 .results-nav button:focus-visible,
 .results-controls button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-.results-stage { min-height: 376px; padding-top: 12px; }
+.results-stage { min-height: 0; padding-top: 12px; }
 .result-table-block[hidden] { display: none; }
 .result-table-block.active { animation: table-in .35s ease both; }
 @keyframes table-in {

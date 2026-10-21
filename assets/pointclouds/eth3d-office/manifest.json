@@ -36,6 +36,7 @@
       "pointCount": 276287,
       "ours": false,
       "yawDegrees": 270,
+      "pitchDegrees": -90,
       "normalization": {
         "center": [
           0.315640926361084,

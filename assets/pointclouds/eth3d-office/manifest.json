@@ -10,6 +10,7 @@
       "source": "vggt.ply",
       "pointCount": 219841,
       "ours": false,
+      "yawDegrees": 180,
       "normalization": {
         "center": [
           0.08960682153701782,
@@ -35,7 +36,7 @@
       "source": "pi3.ply",
       "pointCount": 276287,
       "ours": false,
-      "yawDegrees": 270,
+      "yawDegrees": 90,
       "rollDegrees": -20,
       "normalization": {
         "center": [
@@ -62,6 +63,7 @@
       "source": "vggt-omega.ply",
       "pointCount": 320000,
       "ours": false,
+      "yawDegrees": 180,
       "normalization": {
         "center": [
           0.041519492864608765,
@@ -87,6 +89,7 @@
       "source": "r0.ply",
       "pointCount": 146153,
       "ours": true,
+      "yawDegrees": 180,
       "normalization": {
         "center": [
           0.06799918413162231,

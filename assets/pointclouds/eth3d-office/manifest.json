@@ -35,6 +35,7 @@
       "source": "pi3.ply",
       "pointCount": 276287,
       "ours": false,
+      "pitchDegrees": -10,
       "normalization": {
         "center": [
           0.315640926361084,

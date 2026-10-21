@@ -60,6 +60,7 @@
   let projectionLocation;
   let viewLocation;
   let pointSizeLocation;
+  let pitchLocation;
   let clouds = [];
   let initialized = false;
   let loaded = false;
@@ -73,10 +74,18 @@
     uniform mat4 uProjection;
     uniform mat4 uView;
     uniform float uPointSize;
+    uniform float uPitchRadians;
     varying vec3 vColor;
 
     void main() {
-      gl_Position = uProjection * uView * vec4(aPosition, 1.0);
+      float cosine = cos(uPitchRadians);
+      float sine = sin(uPitchRadians);
+      vec3 pitchedPosition = vec3(
+        aPosition.x,
+        aPosition.y * cosine - aPosition.z * sine,
+        aPosition.y * sine + aPosition.z * cosine
+      );
+      gl_Position = uProjection * uView * vec4(pitchedPosition, 1.0);
       gl_PointSize = uPointSize;
       vColor = mix(aColor.rgb, vec3(1.0), 0.035);
     }
@@ -230,6 +239,7 @@
 
       const projection = perspective(43 * Math.PI / 180, panelWidth / panelHeight, 0.05, 80);
       gl.uniformMatrix4fv(projectionLocation, false, projection);
+      gl.uniform1f(pitchLocation, clouds[index].pitchRadians);
       gl.bindBuffer(gl.ARRAY_BUFFER, clouds[index].buffer);
       gl.enableVertexAttribArray(positionLocation);
       gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 16, 0);
@@ -292,7 +302,12 @@
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     completed.count += 1;
     updateLoading(completed.count, total);
-    return { buffer, count: method.pointCount, label: method.label };
+    return {
+      buffer,
+      count: method.pointCount,
+      label: method.label,
+      pitchRadians: (Number(method.pitchDegrees) || 0) * Math.PI / 180,
+    };
   }
 
   async function initialize() {
@@ -306,6 +321,7 @@
       projectionLocation = gl.getUniformLocation(program, 'uProjection');
       viewLocation = gl.getUniformLocation(program, 'uView');
       pointSizeLocation = gl.getUniformLocation(program, 'uPointSize');
+      pitchLocation = gl.getUniformLocation(program, 'uPitchRadians');
 
       await loadScene(manifestUrl, currentScene);
     } catch (reason) {

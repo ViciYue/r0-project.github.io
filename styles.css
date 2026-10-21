@@ -877,7 +877,7 @@ summary::-webkit-details-marker { display: none; }
 .key-results span { color: #666; font-size: 13px; line-height: 1.45; }
 .key-results-note { margin: -42px auto 56px; color: #858992; font-size: 12px; text-align: center; }
 
-.qualitative-result { margin: 0 0 82px; }
+.qualitative-result { margin: 72px 0 0; }
 .qualitative-result > h3 {
   margin: 0 0 2px;
   color: #202328;

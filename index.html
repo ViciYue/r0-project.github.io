@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="R0 is a camera-agnostic feed-forward 3D reconstruction model for arbitrary central cameras.">
   <title>R0: Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</title>
-  <link rel="stylesheet" href="styles.css?v=20261021-23">
+  <link rel="stylesheet" href="styles.css?v=20261021-24">
 </head>
 <body>
   <main>
@@ -254,27 +254,6 @@
         <div><strong>+30.5%</strong><span>ScanNet++ Pose Accuracy</span></div>
       </div>
       <p class="key-results-note reveal">Relative improvement over the best baseline for each metric.</p>
-      <figure class="qualitative-result reveal">
-        <h3>Qualitative Reconstruction</h3>
-        <p>Cross-camera projection reconstruction on Matterport3D.</p>
-        <button class="qualitative-image-button" type="button" data-qualitative-open aria-label="Open qualitative reconstruction comparison at full size">
-          <img src="assets/ppt/qualitative-reconstruction.png" alt="Qualitative point-cloud reconstruction comparison of VGGT, Pi3, VGGT-Omega, and R0 for fisheye, pinhole, and panoramic church images.">
-        </button>
-      </figure>
-      <dialog class="qualitative-lightbox" data-qualitative-dialog aria-label="Full-size qualitative reconstruction comparison">
-        <button type="button" data-qualitative-close aria-label="Close full-size image">×</button>
-        <img src="assets/ppt/qualitative-reconstruction.png" alt="Full-size qualitative point-cloud reconstruction comparison.">
-      </dialog>
-      <div class="result-row reveal">
-        <figure><img src="assets/ppt/cross-projection-consistency.png" alt="Cross-projection geometry and camera pose consistency."><figcaption>Cross-projection consistency.</figcaption></figure>
-        <div class="fiord-chart" role="img" aria-label="FIORD AUC at 30 comparison">
-          <h3>Camera Pose on FIORD</h3><p>AUC@30 ↑</p>
-          <div><span>Pi3</span><i style="--score:54.4%"></i><b>44.401</b></div>
-          <div><span>VGGT</span><i style="--score:49.7%"></i><b>40.580</b></div>
-          <div><span>MapAnything</span><i style="--score:51.7%"></i><b>42.230</b></div>
-          <div class="ours"><span>R0</span><i style="--score:100%"></i><b>81.638</b></div>
-        </div>
-      </div>
       <div class="result-tables reveal" data-results-carousel>
         <div class="results-nav" role="tablist" aria-label="Result tables">
           <button type="button" role="tab" aria-selected="true" aria-controls="result-reconstruction" data-result-tab="0">Reconstruction</button>
@@ -365,6 +344,17 @@
           <button type="button" aria-label="Next result table" data-result-next>›</button>
         </div>
       </div>
+      <figure class="qualitative-result reveal">
+        <h3>Qualitative Reconstruction</h3>
+        <p>Cross-camera projection reconstruction on Matterport3D.</p>
+        <button class="qualitative-image-button" type="button" data-qualitative-open aria-label="Open qualitative reconstruction comparison at full size">
+          <img src="assets/ppt/qualitative-reconstruction.png" alt="Qualitative point-cloud reconstruction comparison of VGGT, Pi3, VGGT-Omega, and R0 for fisheye, pinhole, and panoramic church images.">
+        </button>
+      </figure>
+      <dialog class="qualitative-lightbox" data-qualitative-dialog aria-label="Full-size qualitative reconstruction comparison">
+        <button type="button" data-qualitative-close aria-label="Close full-size image">×</button>
+        <img src="assets/ppt/qualitative-reconstruction.png" alt="Full-size qualitative reconstruction comparison.">
+      </dialog>
     </section>
   </main>
   <footer>R0 · Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</footer>

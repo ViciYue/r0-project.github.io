@@ -424,14 +424,14 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
     opacity: 0;
     text-align: center;
     white-space: nowrap;
-    transform: translate(0, clamp(62px, 6cqw, 82px)) scale(1.45);
+    transform: translate(0, clamp(62px, 6cqw, 82px)) scale(1);
   }
   15%, 75% {
     width: calc(100cqw - var(--panel-pad) - var(--panel-pad));
     opacity: 1;
     text-align: center;
     white-space: nowrap;
-    transform: translate(0, clamp(62px, 6cqw, 82px)) scale(1.45);
+    transform: translate(0, clamp(62px, 6cqw, 82px)) scale(1);
   }
   99% { text-align: center; white-space: nowrap; }
   100% { width: 100%; opacity: 1; text-align: left; white-space: normal; transform: translate(0, 0) scale(1); }

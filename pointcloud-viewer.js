@@ -63,6 +63,7 @@
   let pitchLocation;
   let yawLocation;
   let scaleLocation;
+  let rollLocation;
   let clouds = [];
   let initialized = false;
   let loaded = false;
@@ -79,6 +80,7 @@
     uniform float uPitchRadians;
     uniform float uYawRadians;
     uniform float uModelScale;
+    uniform float uRollRadians;
     varying vec3 vColor;
 
     void main() {
@@ -96,7 +98,14 @@
         yawedPosition.y * pitchCosine - yawedPosition.z * pitchSine,
         yawedPosition.y * pitchSine + yawedPosition.z * pitchCosine
       );
-      gl_Position = uProjection * uView * vec4(pitchedPosition * uModelScale, 1.0);
+      float rollCosine = cos(uRollRadians);
+      float rollSine = sin(uRollRadians);
+      vec3 orientedPosition = vec3(
+        pitchedPosition.x * rollCosine - pitchedPosition.y * rollSine,
+        pitchedPosition.x * rollSine + pitchedPosition.y * rollCosine,
+        pitchedPosition.z
+      );
+      gl_Position = uProjection * uView * vec4(orientedPosition * uModelScale, 1.0);
       gl_PointSize = uPointSize;
       vColor = mix(aColor.rgb, vec3(1.0), 0.035);
     }
@@ -253,6 +262,7 @@
       gl.uniform1f(pitchLocation, clouds[index].pitchRadians);
       gl.uniform1f(yawLocation, clouds[index].yawRadians);
       gl.uniform1f(scaleLocation, clouds[index].displayScale);
+      gl.uniform1f(rollLocation, clouds[index].rollRadians);
       gl.bindBuffer(gl.ARRAY_BUFFER, clouds[index].buffer);
       gl.enableVertexAttribArray(positionLocation);
       gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 16, 0);
@@ -322,6 +332,7 @@
       pitchRadians: (Number(method.pitchDegrees) || 0) * Math.PI / 180,
       yawRadians: (Number(method.yawDegrees) || 0) * Math.PI / 180,
       displayScale: Number(method.displayScale) || 1,
+      rollRadians: (Number(method.rollDegrees) || 0) * Math.PI / 180,
     };
   }
 
@@ -339,6 +350,7 @@
       pitchLocation = gl.getUniformLocation(program, 'uPitchRadians');
       yawLocation = gl.getUniformLocation(program, 'uYawRadians');
       scaleLocation = gl.getUniformLocation(program, 'uModelScale');
+      rollLocation = gl.getUniformLocation(program, 'uRollRadians');
 
       await loadScene(manifestUrl, currentScene);
     } catch (reason) {

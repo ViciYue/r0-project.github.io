@@ -86,6 +86,7 @@
       "source": "r0.ply",
       "pointCount": 320000,
       "ours": true,
+      "displayScale": 0.92,
       "normalization": {
         "center": [
           -0.39014291763305664,

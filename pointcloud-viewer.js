@@ -62,6 +62,7 @@
   let pointSizeLocation;
   let pitchLocation;
   let yawLocation;
+  let scaleLocation;
   let clouds = [];
   let initialized = false;
   let loaded = false;
@@ -77,6 +78,7 @@
     uniform float uPointSize;
     uniform float uPitchRadians;
     uniform float uYawRadians;
+    uniform float uModelScale;
     varying vec3 vColor;
 
     void main() {
@@ -94,7 +96,7 @@
         yawedPosition.y * pitchCosine - yawedPosition.z * pitchSine,
         yawedPosition.y * pitchSine + yawedPosition.z * pitchCosine
       );
-      gl_Position = uProjection * uView * vec4(pitchedPosition, 1.0);
+      gl_Position = uProjection * uView * vec4(pitchedPosition * uModelScale, 1.0);
       gl_PointSize = uPointSize;
       vColor = mix(aColor.rgb, vec3(1.0), 0.035);
     }
@@ -250,6 +252,7 @@
       gl.uniformMatrix4fv(projectionLocation, false, projection);
       gl.uniform1f(pitchLocation, clouds[index].pitchRadians);
       gl.uniform1f(yawLocation, clouds[index].yawRadians);
+      gl.uniform1f(scaleLocation, clouds[index].displayScale);
       gl.bindBuffer(gl.ARRAY_BUFFER, clouds[index].buffer);
       gl.enableVertexAttribArray(positionLocation);
       gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 16, 0);
@@ -318,6 +321,7 @@
       label: method.label,
       pitchRadians: (Number(method.pitchDegrees) || 0) * Math.PI / 180,
       yawRadians: (Number(method.yawDegrees) || 0) * Math.PI / 180,
+      displayScale: Number(method.displayScale) || 1,
     };
   }
 
@@ -334,6 +338,7 @@
       pointSizeLocation = gl.getUniformLocation(program, 'uPointSize');
       pitchLocation = gl.getUniformLocation(program, 'uPitchRadians');
       yawLocation = gl.getUniformLocation(program, 'uYawRadians');
+      scaleLocation = gl.getUniformLocation(program, 'uModelScale');
 
       await loadScene(manifestUrl, currentScene);
     } catch (reason) {

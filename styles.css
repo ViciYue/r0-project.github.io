@@ -629,7 +629,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .ray-demo .harmonic-lobe-blue { stroke: #6f91db; }
 .ray-demo .harmonic-lobe-orange { stroke: #f28a62; }
 .ray-demo .harmonic-axis { stroke: #cad5e9; stroke-width: 1.3; stroke-dasharray: 3 5; }
-.ray-demo .harmonic-label { fill: var(--orange); font-size: 13px; letter-spacing: .1em; }
+.ray-demo .harmonic-label { fill: var(--orange); font-size: 18px; font-weight: 800; letter-spacing: .08em; }
 .ray-demo .ray-field-label { fill: var(--blue-dark); font-size: 13px; }
 
 #demo-q1 .ray-image,

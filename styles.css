@@ -130,14 +130,10 @@ section h2 {
 
 /* Core idea demo */
 .core-demo { padding-top: 42px; }
-.core-demo.page-width {
-  width: min(1440px, calc(100% - clamp(8px, 2vw, 28px)));
-}
 .core-demo .section-heading { margin-bottom: 26px; }
 
 /* Interactive point-cloud comparison */
 .interactive-visualization.page-width {
-  width: min(1360px, calc(100% - clamp(24px, 4vw, 64px)));
   padding-top: 70px;
 }
 

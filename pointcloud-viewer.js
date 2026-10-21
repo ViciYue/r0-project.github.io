@@ -297,7 +297,7 @@
       label.textContent = manifest.methods[index]?.label || '';
     });
     if (sceneCaption) sceneCaption.textContent = `${manifest.scene} · ${manifest.dataset || ''}`.replace(/ · $/, '');
-    if (inputCount) inputCount.textContent = `${manifest.inputViews.length} input observations`;
+    if (inputCount) inputCount.textContent = `${manifest.inputViews.length} ${manifest.inputLabel || 'input views'}`;
     if (!inputStrip) return;
     inputStrip.replaceChildren(...manifest.inputViews.map((view, index) => {
       const figure = document.createElement('figure');

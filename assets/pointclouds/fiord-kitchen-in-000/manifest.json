@@ -1,0 +1,116 @@
+{
+  "scene": "Kitchen",
+  "dataset": "FIORD",
+  "pointBudget": 320000,
+  "normalization": "per-method robust fit (0.5–99.5 percentile)",
+  "inputLabel": "pinhole views",
+  "methods": [
+    {
+      "label": "VGGT",
+      "file": "vggt.bin",
+      "source": "vggt.ply",
+      "pointCount": 320000,
+      "ours": false,
+      "normalization": {
+        "center": [
+          -0.23102454841136932,
+          0.0217626690864563,
+          0.6651164293289185
+        ],
+        "scale": 0.5544848442077637,
+        "robustLow": [
+          -0.7855094075202942,
+          -0.2523822486400604,
+          0.15454411506652832
+        ],
+        "robustHigh": [
+          0.32346031069755554,
+          0.295907586812973,
+          1.1756887435913086
+        ]
+      }
+    },
+    {
+      "label": "Pi3",
+      "file": "pi3.bin",
+      "source": "pi3.ply",
+      "pointCount": 320000,
+      "ours": false,
+      "normalization": {
+        "center": [
+          0.3556157648563385,
+          0.1349254846572876,
+          -0.2961283028125763
+        ],
+        "scale": 1.177037000656128,
+        "robustLow": [
+          -0.8168542981147766,
+          -0.6903616786003113,
+          -1.4731652736663818
+        ],
+        "robustHigh": [
+          1.5280858278274536,
+          0.9602126479148865,
+          0.8809086680412292
+        ]
+      }
+    },
+    {
+      "label": "VGGT-Ω",
+      "file": "vggt-omega.bin",
+      "source": "vggt_omega.ply",
+      "pointCount": 320000,
+      "ours": false,
+      "normalization": {
+        "center": [
+          -0.26307231187820435,
+          0.039366692304611206,
+          0.810722291469574
+        ],
+        "scale": 0.8345335125923157,
+        "robustLow": [
+          -0.9304202198982239,
+          -0.254379004240036,
+          -0.02381119877099991
+        ],
+        "robustHigh": [
+          0.4042755961418152,
+          0.3331123888492584,
+          1.6452558040618896
+        ]
+      }
+    },
+    {
+      "label": "R0",
+      "file": "r0.bin",
+      "source": "r0.ply",
+      "pointCount": 320000,
+      "ours": true,
+      "normalization": {
+        "center": [
+          0.8968336582183838,
+          -3.3559041023254395,
+          203.17984008789062
+        ],
+        "scale": 5.681539058685303,
+        "robustLow": [
+          -4.723275184631348,
+          -9.037443161010742,
+          201.35964965820312
+        ],
+        "robustHigh": [
+          6.516942501068115,
+          2.325634717941284,
+          205.00003051757812
+        ]
+      }
+    }
+  ],
+  "inputViews": [
+    "inputs/0000.webp",
+    "inputs/0001.webp",
+    "inputs/0002.webp",
+    "inputs/0003.webp",
+    "inputs/0004.webp"
+  ]
+}

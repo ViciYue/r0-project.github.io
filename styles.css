@@ -571,7 +571,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
   justify-content: center;
 }
 .ray-demo > svg { display: block; width: 100%; height: auto; max-height: 430px; }
-.ray-demo > svg { transform: translateY(-18px); }
+.ray-demo > svg { transform: translateY(-4px); }
 
 .demo-visual svg { width: 100%; height: auto; }
 .demo-visual svg text {
@@ -605,24 +605,60 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
   to { opacity: 1; stroke-dasharray: 360; stroke-dashoffset: 0; }
 }
 
-.ray-demo .image-plane { fill: #fafafa; stroke: #c9ccd2; }
-.ray-demo .image-scene { fill: none; stroke: #8da0b2; stroke-width: 3; }
-.ray-demo .image-sun { fill: #f7a184; }
-.ray-demo .pixel-grid { fill: none; stroke: #e1e2e5; stroke-width: 1; }
+.ray-demo .image-plane { fill: #fcfcfc; stroke: #ccd4df; stroke-width: 1.4; }
+.ray-demo .image-scene { fill: none; stroke: #93a1b1; stroke-width: 3; }
+.ray-demo .image-sun { fill: #f69a78; }
+.ray-demo .pixel-grid { fill: none; stroke: #e5e9ee; stroke-width: 1; }
+.ray-demo .selected-pixels rect { fill: var(--orange); stroke: #fff; stroke-width: 1.2; }
+.ray-demo .pixel-to-center,
+.ray-demo .continuous-rays { fill: none; stroke: var(--blue); stroke-linecap: round; stroke-linejoin: round; }
+.ray-demo .pixel-to-center { stroke-width: 2.1; opacity: .58; }
+.ray-demo .continuous-rays { stroke-width: 2.3; }
+.ray-demo .camera-ring { fill: #fff; stroke: var(--blue); stroke-width: 2.2; }
 .ray-demo .ray-origin { fill: var(--orange); }
-.ray-demo .dense-rays { fill: none; stroke: var(--blue); stroke-linecap: round; stroke-width: 2; }
-.ray-demo .flow-arrow { fill: none; stroke: #9a9da4; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-.demo-panel.active .dense-rays path { animation: draw-ray 2s 7.72s cubic-bezier(.2, .7, .2, 1) both; }
-.demo-panel.active .dense-rays path:nth-child(2) { animation-delay: 8s; }
-.demo-panel.active .dense-rays path:nth-child(3) { animation-delay: 8.28s; }
-.demo-panel.active .dense-rays path:nth-child(4) { animation-delay: 8.56s; }
-.demo-panel.active .dense-rays path:nth-child(5) { animation-delay: 8.84s; }
-.demo-panel.active .dense-rays path:nth-child(6) { animation-delay: 9.12s; }
-.demo-panel.active .dense-rays path:nth-child(7) { animation-delay: 9.4s; }
+.ray-demo .ray-field-envelope { fill: none; stroke: #b8c9ea; stroke-width: 1.4; stroke-dasharray: 4 5; }
+.ray-demo .ray-field-label { fill: var(--blue-dark); }
 
-@keyframes draw-ray {
-  from { opacity: 0; stroke-dasharray: 230; stroke-dashoffset: 230; }
-  to { opacity: 1; stroke-dasharray: 230; stroke-dashoffset: 0; }
+#demo-q1 .ray-image,
+#demo-q1 .camera-center,
+#demo-q1 .pixel-to-center,
+#demo-q1 .ray-field-envelope,
+#demo-q1 .continuous-rays,
+#demo-q1 .ray-field-label { opacity: 0; }
+#demo-q1.active .ray-image { animation: ray-image-in .8s 7s cubic-bezier(.22, .8, .24, 1) both; }
+#demo-q1.active .selected-pixels rect { animation: pixel-select .45s cubic-bezier(.22, .8, .24, 1) both; }
+#demo-q1.active .selected-pixels rect:nth-child(1) { animation-delay: 7.55s; }
+#demo-q1.active .selected-pixels rect:nth-child(2) { animation-delay: 7.9s; }
+#demo-q1.active .selected-pixels rect:nth-child(3) { animation-delay: 8.25s; }
+#demo-q1.active .camera-center { animation: camera-center-in .7s 8.65s cubic-bezier(.22, .8, .24, 1) both; }
+#demo-q1.active .pixel-to-center { animation: ray-draw .85s 9.3s cubic-bezier(.2, .7, .2, 1) both; }
+#demo-q1.active .continuous-rays { animation: ray-draw 1.6s 10.25s cubic-bezier(.2, .7, .2, 1) both; }
+#demo-q1.active .ray-field-envelope { animation: ray-envelope-in .8s 11.35s ease both; }
+#demo-q1.active .ray-field-label { animation: ray-label-in .7s 11.7s ease both; }
+
+@keyframes ray-image-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pixel-select {
+  from { opacity: 0; transform: scale(.25); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes camera-center-in {
+  from { opacity: 0; transform: scale(.55); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ray-draw {
+  from { opacity: 0; stroke-dasharray: 340; stroke-dashoffset: 340; }
+  to { opacity: 1; stroke-dasharray: 340; stroke-dashoffset: 0; }
+}
+@keyframes ray-envelope-in {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ray-label-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .sampling-demo { flex-direction: column; gap: 18px; }

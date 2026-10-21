@@ -673,7 +673,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
 .interaction-demo {
   position: relative;
-  width: min(92%, 560px);
+  width: min(100%, 620px);
   height: min(500px, 100%);
   margin-inline: auto;
   display: block;

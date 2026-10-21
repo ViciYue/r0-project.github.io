@@ -3,7 +3,7 @@
   "dataset": "FIORD",
   "pointBudget": 320000,
   "normalization": "per-method robust fit (0.5–99.5 percentile)",
-  "inputLabel": "pinhole views",
+  "inputLabel": "fisheye views",
   "methods": [
     {
       "label": "VGGT",

@@ -36,7 +36,6 @@
       "source": "pi3.ply",
       "pointCount": 320000,
       "ours": false,
-      "yawDegrees": 90,
       "pitchDegrees": 180,
       "normalization": {
         "center": [

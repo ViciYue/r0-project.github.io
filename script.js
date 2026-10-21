@@ -27,7 +27,7 @@
   const previous = demo.querySelector('[data-demo-prev]');
   const next = demo.querySelector('[data-demo-next]');
   const duration = 22000;
-  const insightDuration = duration - 5000;
+  const insightDuration = duration - 8000;
   const requestedDemo = Number.parseInt(query.get('demo'), 10);
   let current = Number.isInteger(requestedDemo) && requestedDemo >= 0 && requestedDemo < panels.length ? requestedDemo : 0;
   let timer = null;

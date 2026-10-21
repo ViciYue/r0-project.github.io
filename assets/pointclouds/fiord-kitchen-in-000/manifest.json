@@ -38,6 +38,7 @@
       "pointCount": 320000,
       "ours": false,
       "verticalFlip": true,
+      "yawDegrees": 180,
       "normalization": {
         "center": [
           0.3556157648563385,

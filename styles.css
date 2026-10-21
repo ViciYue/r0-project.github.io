@@ -45,7 +45,7 @@ img { display: block; max-width: 100%; }
   line-height: 1.12;
 }
 
-.paper-header h1 span { color: var(--orange); }
+.paper-header h1 span { color: #17181a; }
 
 .authors,
 .affiliations {

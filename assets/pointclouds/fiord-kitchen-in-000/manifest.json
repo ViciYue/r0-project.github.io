@@ -91,6 +91,7 @@
       "ours": true,
       "verticalFlip": true,
       "pitchDegrees": 90,
+      "yawDegrees": 180,
       "normalization": {
         "center": [
           1.445310115814209,

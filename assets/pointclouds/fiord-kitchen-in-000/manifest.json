@@ -11,6 +11,7 @@
       "source": "vggt.ply",
       "pointCount": 320000,
       "ours": false,
+      "verticalFlip": true,
       "normalization": {
         "center": [
           -0.23102454841136932,
@@ -36,6 +37,7 @@
       "source": "pi3.ply",
       "pointCount": 320000,
       "ours": false,
+      "verticalFlip": true,
       "normalization": {
         "center": [
           0.3556157648563385,
@@ -61,6 +63,7 @@
       "source": "vggt_omega.ply",
       "pointCount": 320000,
       "ours": false,
+      "verticalFlip": true,
       "normalization": {
         "center": [
           -0.26307231187820435,
@@ -86,6 +89,7 @@
       "source": "r0.ply",
       "pointCount": 320000,
       "ours": true,
+      "verticalFlip": true,
       "pitchDegrees": -90,
       "normalization": {
         "center": [

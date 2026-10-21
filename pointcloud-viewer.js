@@ -64,6 +64,7 @@
   let yawLocation;
   let scaleLocation;
   let rollLocation;
+  let verticalFlipLocation;
   let clouds = [];
   let initialized = false;
   let loaded = false;
@@ -81,6 +82,7 @@
     uniform float uYawRadians;
     uniform float uModelScale;
     uniform float uRollRadians;
+    uniform float uVerticalFlip;
     varying vec3 vColor;
 
     void main() {
@@ -88,10 +90,11 @@
       float pitchSine = sin(uPitchRadians);
       float yawCosine = cos(uYawRadians);
       float yawSine = sin(uYawRadians);
+      vec3 correctedPosition = vec3(aPosition.x, aPosition.y * uVerticalFlip, aPosition.z);
       vec3 yawedPosition = vec3(
-        aPosition.x * yawCosine + aPosition.z * yawSine,
-        aPosition.y,
-        -aPosition.x * yawSine + aPosition.z * yawCosine
+        correctedPosition.x * yawCosine + correctedPosition.z * yawSine,
+        correctedPosition.y,
+        -correctedPosition.x * yawSine + correctedPosition.z * yawCosine
       );
       vec3 pitchedPosition = vec3(
         yawedPosition.x,
@@ -263,6 +266,7 @@
       gl.uniform1f(yawLocation, clouds[index].yawRadians);
       gl.uniform1f(scaleLocation, clouds[index].displayScale);
       gl.uniform1f(rollLocation, clouds[index].rollRadians);
+      gl.uniform1f(verticalFlipLocation, clouds[index].verticalFlip);
       gl.bindBuffer(gl.ARRAY_BUFFER, clouds[index].buffer);
       gl.enableVertexAttribArray(positionLocation);
       gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 16, 0);
@@ -333,6 +337,7 @@
       yawRadians: (Number(method.yawDegrees) || 0) * Math.PI / 180,
       displayScale: Number(method.displayScale) || 1,
       rollRadians: (Number(method.rollDegrees) || 0) * Math.PI / 180,
+      verticalFlip: method.verticalFlip ? -1 : 1,
     };
   }
 
@@ -351,6 +356,7 @@
       yawLocation = gl.getUniformLocation(program, 'uYawRadians');
       scaleLocation = gl.getUniformLocation(program, 'uModelScale');
       rollLocation = gl.getUniformLocation(program, 'uRollRadians');
+      verticalFlipLocation = gl.getUniformLocation(program, 'uVerticalFlip');
 
       await loadScene(manifestUrl, currentScene);
     } catch (reason) {

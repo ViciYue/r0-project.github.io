@@ -27,6 +27,7 @@
   const previous = demo.querySelector('[data-demo-prev]');
   const next = demo.querySelector('[data-demo-next]');
   const duration = 22000;
+  const insightDuration = duration - 5000;
   const requestedDemo = Number.parseInt(query.get('demo'), 10);
   let current = Number.isInteger(requestedDemo) && requestedDemo >= 0 && requestedDemo < panels.length ? requestedDemo : 0;
   let timer = null;
@@ -40,6 +41,7 @@
 
   const restartProgress = () => {
     if (reducedMotion || !progress) return;
+    progress.style.setProperty('--demo-duration', `${current === 0 ? insightDuration : duration}ms`);
     progress.classList.remove('running');
     void progress.offsetWidth;
     progress.classList.add('running');
@@ -55,7 +57,7 @@
     if (reducedMotion || document.hidden) return;
     window.clearTimeout(timer);
     restartProgress();
-    timer = window.setTimeout(() => show(current + 1), duration);
+    timer = window.setTimeout(() => show(current + 1), current === 0 ? insightDuration : duration);
   };
 
   const show = (requestedIndex, focusTab = false) => {
@@ -89,8 +91,6 @@
   previous?.addEventListener('click', () => show(current - 1));
   next?.addEventListener('click', () => show(current + 1));
 
-  demo.addEventListener('mouseenter', stopAutoplay);
-  demo.addEventListener('mouseleave', scheduleAutoplay);
   demo.addEventListener('focusin', stopAutoplay);
   demo.addEventListener('focusout', (event) => {
     if (!demo.contains(event.relatedTarget)) scheduleAutoplay();

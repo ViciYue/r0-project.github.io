@@ -810,7 +810,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
 .demo-progress { height: 3px; background: #eeeef1; overflow: hidden; }
 .demo-progress i { display: block; width: 0; height: 100%; background: var(--orange); }
-.demo-progress i.running { animation: demo-progress 22s linear both; }
+.demo-progress i.running { animation: demo-progress var(--demo-duration, 22s) linear both; }
 @keyframes demo-progress { from { width: 0; } to { width: 100%; } }
 
 /* Collapsed abstract */

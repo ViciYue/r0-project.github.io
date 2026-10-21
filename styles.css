@@ -962,12 +962,14 @@ body:has(.qualitative-lightbox[open]) { overflow: hidden; }
 
 .results-nav button {
   position: relative;
-  padding: 13px 8px 14px;
+  padding: 15px 8px 16px;
   color: #737780;
   background: #fff;
   border: 0;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.01em;
   transition: color .2s ease, background .2s ease;
 }
 
@@ -990,7 +992,7 @@ body:has(.qualitative-lightbox[open]) { overflow: hidden; }
 .results-nav button[aria-selected="true"]::after { opacity: 1; transform: scaleX(1); }
 .results-nav button:focus-visible,
 .results-controls button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-.results-stage { min-height: 376px; padding-top: 30px; }
+.results-stage { min-height: 376px; padding-top: 12px; }
 .result-table-block[hidden] { display: none; }
 .result-table-block.active { animation: table-in .35s ease both; }
 @keyframes table-in {

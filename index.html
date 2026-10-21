@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="R0 is a camera-agnostic feed-forward 3D reconstruction model for arbitrary central cameras.">
   <title>R0: Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</title>
-  <link rel="stylesheet" href="styles.css?v=20261021-36">
+  <link rel="stylesheet" href="styles.css?v=20261021-38">
 </head>
 <body>
   <main>
@@ -36,16 +36,18 @@
     </header>
 
     <section class="abstract page-width reveal" aria-label="Abstract">
-      <details>
+      <details open>
         <summary><span>ABSTRACT</span><i aria-hidden="true"></i></summary>
         <div class="abstract-body">
           <figure class="abstract-radar">
             <img src="assets/ppt/multitask-radar.png" alt="Multi-task comparison of R0, Pi3, VGGT-Omega, and MapAnything.">
             <figcaption>Mean normalized score of core metrics per dataset; higher is better.</figcaption>
           </figure>
-          <p>Autonomous driving, robotics, and immersive VR/AR systems increasingly rely on fisheye and panoramic cameras for perception. However, existing feed-forward 3D reconstruction models are built on pinhole projection and degrade significantly on non-pinhole cameras. The root cause is that different cameras are treated as discrete categories, whereas all central cameras actually share the same ray space and differ only in how they unfold rays onto the image plane.</p>
-          <p>We present R0, to our knowledge the first camera-agnostic feed-forward reconstruction model trained at scale across pinhole, fisheye, and panoramic cameras. By predicting a continuous ray field, constructing spherical neighborhood sampling, and conditioning cross-view attention on relative geometry, R0 unifies sampling, interaction, and output before projection. It natively handles different fields of view and unfolding functions without requiring camera intrinsics, projection type, or undistortion at inference.</p>
-          <p>Results on pinhole, fisheye, panoramic, and heterogeneous cameras show that R0 achieves state-of-the-art performance on non-pinhole data while remaining competitive on pinhole data.</p>
+          <div class="abstract-copy">
+            <p>Autonomous driving, robotics, and immersive VR/AR systems increasingly rely on fisheye and panoramic cameras for perception. However, existing feed-forward 3D reconstruction models are built on pinhole projection and degrade significantly on non-pinhole cameras. The root cause is that different cameras are treated as discrete categories, whereas all central cameras actually share the same ray space and differ only in how they unfold rays onto the image plane.</p>
+            <p>We present R0, to our knowledge the first camera-agnostic feed-forward reconstruction model trained at scale across pinhole, fisheye, and panoramic cameras. By predicting a continuous ray field, constructing spherical neighborhood sampling, and conditioning cross-view attention on relative geometry, R0 unifies sampling, interaction, and output before projection. It natively handles different fields of view and unfolding functions without requiring camera intrinsics, projection type, or undistortion at inference.</p>
+            <p>Results on pinhole, fisheye, panoramic, and heterogeneous cameras show that R0 achieves state-of-the-art performance on non-pinhole data while remaining competitive on pinhole data.</p>
+          </div>
         </div>
       </details>
     </section>
@@ -86,7 +88,7 @@
               <p class="demo-label">Question 1</p>
               <p class="demo-question">How do we recover the ray behind every pixel?</p>
             </div>
-            <h3><span class="idea-line">Every pixel becomes a ray</span></h3>
+            <h3><span class="idea-line">Each pixel corresponds to a ray</span></h3>
             <p class="idea-support">Predict a smooth global field, then correct it locally—without camera labels or calibration.</p>
           </div>
           <div class="demo-visual staged-solution" aria-label="Pixels are mapped to a continuous field of viewing rays">

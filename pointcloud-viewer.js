@@ -61,6 +61,7 @@
   let viewLocation;
   let pointSizeLocation;
   let pitchLocation;
+  let yawLocation;
   let clouds = [];
   let initialized = false;
   let loaded = false;
@@ -75,15 +76,23 @@
     uniform mat4 uView;
     uniform float uPointSize;
     uniform float uPitchRadians;
+    uniform float uYawRadians;
     varying vec3 vColor;
 
     void main() {
-      float cosine = cos(uPitchRadians);
-      float sine = sin(uPitchRadians);
+      float pitchCosine = cos(uPitchRadians);
+      float pitchSine = sin(uPitchRadians);
+      float yawCosine = cos(uYawRadians);
+      float yawSine = sin(uYawRadians);
+      vec3 yawedPosition = vec3(
+        aPosition.x * yawCosine + aPosition.z * yawSine,
+        aPosition.y,
+        -aPosition.x * yawSine + aPosition.z * yawCosine
+      );
       vec3 pitchedPosition = vec3(
-        aPosition.x,
-        aPosition.y * cosine - aPosition.z * sine,
-        aPosition.y * sine + aPosition.z * cosine
+        yawedPosition.x,
+        yawedPosition.y * pitchCosine - yawedPosition.z * pitchSine,
+        yawedPosition.y * pitchSine + yawedPosition.z * pitchCosine
       );
       gl_Position = uProjection * uView * vec4(pitchedPosition, 1.0);
       gl_PointSize = uPointSize;
@@ -240,6 +249,7 @@
       const projection = perspective(43 * Math.PI / 180, panelWidth / panelHeight, 0.05, 80);
       gl.uniformMatrix4fv(projectionLocation, false, projection);
       gl.uniform1f(pitchLocation, clouds[index].pitchRadians);
+      gl.uniform1f(yawLocation, clouds[index].yawRadians);
       gl.bindBuffer(gl.ARRAY_BUFFER, clouds[index].buffer);
       gl.enableVertexAttribArray(positionLocation);
       gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 16, 0);
@@ -307,6 +317,7 @@
       count: method.pointCount,
       label: method.label,
       pitchRadians: (Number(method.pitchDegrees) || 0) * Math.PI / 180,
+      yawRadians: (Number(method.yawDegrees) || 0) * Math.PI / 180,
     };
   }
 
@@ -322,6 +333,7 @@
       viewLocation = gl.getUniformLocation(program, 'uView');
       pointSizeLocation = gl.getUniformLocation(program, 'uPointSize');
       pitchLocation = gl.getUniformLocation(program, 'uPitchRadians');
+      yawLocation = gl.getUniformLocation(program, 'uYawRadians');
 
       await loadScene(manifestUrl, currentScene);
     } catch (reason) {

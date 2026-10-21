@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="R0 is a camera-agnostic feed-forward 3D reconstruction model for arbitrary central cameras.">
   <title>R0: Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</title>
-  <link rel="stylesheet" href="styles.css?v=20261021-35">
+  <link rel="stylesheet" href="styles.css?v=20261021-36">
 </head>
 <body>
   <main>
@@ -86,7 +86,7 @@
               <p class="demo-label">Question 1</p>
               <p class="demo-question">How do we recover the ray behind every pixel?</p>
             </div>
-            <h3>Every pixel becomes a ray.</h3>
+            <h3><span class="idea-line">Every pixel becomes a ray</span></h3>
             <p class="idea-support">Predict a smooth global field, then correct it locally—without camera labels or calibration.</p>
           </div>
           <div class="demo-visual staged-solution" aria-label="Pixels are mapped to a continuous field of viewing rays">
@@ -111,7 +111,7 @@
               <p class="demo-label">Question 2</p>
               <p class="demo-question">How do we sample consistently across projections?</p>
             </div>
-            <h3>Equal ray angle. Equal spherical context.</h3>
+            <h3><span class="idea-line">Equal ray angle</span><span class="idea-line">Equal spherical context</span></h3>
             <p class="idea-support">Define neighborhoods by angular radius in ray space, instead of a fixed window on the image.</p>
           </div>
           <div class="demo-visual staged-solution" aria-label="One fixed angular neighborhood mapped to three camera projections">
@@ -141,7 +141,7 @@
               <p class="demo-label">Question 3</p>
               <p class="demo-question">How do heterogeneous views interact?</p>
             </div>
-            <h3>Geometry resolves<br>ambiguous matches.</h3>
+            <h3><span class="idea-line">Geometry resolves ambiguous matches</span></h3>
             <p class="idea-support">Use appearance to propose candidates, then ray geometry to identify consistent cross-view matches.</p>
           </div>
           <div class="demo-visual staged-solution" aria-label="Content attention plus geometry attention produces geometry-aware tokens">

@@ -406,6 +406,9 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .demo-panel.active .question-copy { animation: question-copy-settle 3.6s cubic-bezier(.22, .8, .24, 1) both; }
 .demo-panel.active .question-prompt { animation: question-story 3.6s cubic-bezier(.22, .8, .24, 1) both; }
 .demo-panel.active .question-copy h3 { animation: idea-story 6.8s cubic-bezier(.22, .8, .24, 1) both; }
+.demo-panel.active .question-copy h3 .idea-line { animation: idea-line-in .62s cubic-bezier(.22, .8, .24, 1) both; }
+.demo-panel.active .question-copy h3 .idea-line:nth-child(1) { animation-delay: 3.85s; }
+.demo-panel.active .question-copy h3 .idea-line:nth-child(2) { animation-delay: 4.85s; }
 .demo-panel.active#demo-insight .idea-support { animation: support-in 1.2s 3.35s ease both; }
 .demo-panel.active:not(#demo-insight) .idea-support { animation: support-in 1.2s 6.2s ease both; }
 .demo-panel.active#demo-insight .demo-visual { animation: story-visual 1.1s 4s cubic-bezier(.22, .8, .24, 1) both; }
@@ -445,20 +448,23 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 @keyframes idea-story {
   0%, 52% {
     width: calc(100cqw - var(--panel-pad) - var(--panel-pad));
-    opacity: 0;
     text-align: center;
     white-space: nowrap;
-    transform: translateY(10px) scale(1.45);
+    transform: translateY(38px) scale(1.45);
   }
   60%, 86% {
     width: calc(100cqw - var(--panel-pad) - var(--panel-pad));
-    opacity: 1;
     text-align: center;
     white-space: nowrap;
-    transform: translateY(10px) scale(1.45);
+    transform: translateY(38px) scale(1.45);
   }
   99% { text-align: center; white-space: nowrap; }
-  100% { width: 100%; opacity: 1; text-align: left; white-space: normal; transform: translate(0, 0) scale(1); }
+  100% { width: 100%; text-align: left; white-space: normal; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes idea-line-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes story-visual {
@@ -500,6 +506,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
   letter-spacing: -.035em;
   line-height: 1.08;
 }
+.idea-line { display: block; opacity: 0; }
 
 #demo-q2 .demo-copy h3 { font-size: clamp(40px, 3.6cqw, 47px); }
 

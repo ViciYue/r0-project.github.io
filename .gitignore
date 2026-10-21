@@ -1,0 +1,10 @@
+# Local preprocessing and browser QA
+tools/
+.chrome-*/
+_qa_*
+*.log
+
+# PPT exports not used by the public page
+assets/ppt/geometry-attention-equation.png
+assets/ppt/ray-field-predictor.png
+assets/ppt/results-*.png

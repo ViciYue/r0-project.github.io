@@ -823,8 +823,9 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
   color: var(--orange);
   cursor: pointer;
   list-style: none;
-  font-size: 22px;
-  font-weight: 600;
+  font-size: clamp(28px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 summary::-webkit-details-marker { display: none; }

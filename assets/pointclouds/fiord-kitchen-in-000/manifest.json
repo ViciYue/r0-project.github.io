@@ -91,7 +91,7 @@
       "pointCount": 320000,
       "ours": true,
       "verticalFlip": true,
-      "pitchDegrees": 90,
+      "pitchDegrees": -90,
       "yawDegrees": 180,
       "normalization": {
         "center": [

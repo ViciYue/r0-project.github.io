@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="R0 is a camera-agnostic feed-forward 3D reconstruction model for arbitrary central cameras.">
   <title>R0: Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</title>
-  <link rel="stylesheet" href="styles.css?v=20261021-43">
+  <link rel="stylesheet" href="styles.css?v=20261021-44">
 </head>
 <body>
   <main>
@@ -88,7 +88,7 @@
               <p class="demo-question">How do we recover the ray behind every pixel?</p>
             </div>
             <h3><span class="idea-line">Each pixel corresponds to a ray</span></h3>
-            <p class="idea-support">A continuous field maps image coordinates directly to viewing directions—without camera labels or calibration.</p>
+            <p class="idea-support">Parameterize a smooth global ray field with spherical harmonics, then refine it with local residuals.</p>
           </div>
           <div class="demo-visual staged-solution" aria-label="Pixels are mapped to a continuous field of viewing rays">
             <div class="method-visual ray-demo">
@@ -104,6 +104,12 @@
                 <g class="pixel-to-center"><path d="M108 162 336 205"/><path d="M141 236 336 205"/><path d="M174 199 336 205"/></g>
                 <g class="camera-center"><circle class="camera-ring" cx="336" cy="205" r="22"/><circle class="ray-origin" cx="336" cy="205" r="7"/><text x="336" y="257" text-anchor="middle">CAMERA CENTER</text></g>
                 <g class="ray-field-envelope"><path d="M423 78Q635 205 423 332"/><path d="M423 78 423 332"/></g>
+                <g class="harmonic-basis">
+                  <path class="harmonic-lobe harmonic-lobe-blue" d="M430 205C457 155 489 155 516 205S575 255 614 205"/>
+                  <path class="harmonic-lobe harmonic-lobe-orange" d="M430 205C457 255 489 255 516 205S575 155 614 205"/>
+                  <path class="harmonic-axis" d="M516 102C481 137 481 171 516 205S551 273 516 308"/>
+                  <text class="harmonic-label" x="523" y="58" text-anchor="middle">SPHERICAL HARMONICS</text>
+                </g>
                 <g class="continuous-rays"><path d="M336 205 423 78"/><path d="M336 205 500 112"/><path d="M336 205 584 160"/><path d="M336 205 628 205"/><path d="M336 205 584 250"/><path d="M336 205 500 298"/><path d="M336 205 423 332"/></g>
                 <text class="ray-field-label" x="530" y="372" text-anchor="middle">CONTINUOUS RAY FIELD</text>
               </svg>

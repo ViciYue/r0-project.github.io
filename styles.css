@@ -30,6 +30,17 @@ button { font: inherit; }
 img { display: block; max-width: 100%; }
 .page-width { width: var(--width); margin-inline: auto; }
 
+.video-demo { scroll-margin-top: 24px; margin-bottom: 48px; }
+.video-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0b1016;
+  border-radius: 12px;
+}
+.video-demo p { color: var(--muted); font-size: 16px; }
+
 .paper-header {
   padding: 74px 0 54px;
   text-align: center;

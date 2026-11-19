@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="R0 is a camera-agnostic feed-forward 3D reconstruction model for arbitrary central cameras.">
   <title>R0: Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</title>
-  <link rel="stylesheet" href="styles.css?v=20261021-48">
+  <link rel="stylesheet" href="styles.css?v=20261119-demo">
 </head>
 <body>
   <main>
@@ -15,12 +15,16 @@
         <span>Yue Sun<sup>1,*</sup></span>
         <span>Sitian Shen<sup>2,*</sup></span>
         <span>Daniele De Martini<sup>2</sup></span>
-        <span>Zhipeng Zhang<sup>3,†</sup></span>
+        <span>Xianming Zeng<sup>3</sup></span>
+        <span>Jianyun Xu<sup>3</sup></span>
+        <span>Xingliang Liu<sup>3</sup></span>
+        <span>Zhipeng Zhang<sup>4,†</sup></span>
       </div>
       <div class="affiliations">
         <span><sup>1</sup> Wuhan University</span>
         <span><sup>2</sup> University of Oxford</span>
-        <span><sup>3</sup> Shanghai Jiao Tong University</span>
+        <span><sup>3</sup> Hello TransTech</span>
+        <span><sup>4</sup> Shanghai Jiao Tong University</span>
       </div>
       <p class="equal"><sup>*</sup> Equal contribution &nbsp; <sup>†</sup> Corresponding author</p>
       <div class="resource-links" aria-label="Project resources">
@@ -28,12 +32,26 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>
           Paper · Coming Soon
         </span>
-        <a class="resource-link" href="https://github.com/ViciYue/R0-Feed-Forward-3D-Reconstruction-for-Arbitrary-Central-Cameras" target="_blank" rel="noopener noreferrer">
+        <a class="resource-link" href="https://github.com/ViciYue/R0" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12"/></svg>
-          Code · Coming Soon
+          Code
         </a>
       </div>
     </header>
+
+    <section class="video-demo page-width" id="demo" aria-labelledby="video-demo-title">
+      <div class="section-heading">
+        <h2 id="video-demo-title">RECONSTRUCTION DEMO</h2>
+      </div>
+      <video controls playsinline preload="metadata" poster="assets/demo-poster.png" aria-label="R0 reconstruction demo" width="1920" height="1080">
+        <source src="assets/demo.mp4" type="video/mp4">
+        Your browser does not support embedded video. <a href="assets/demo.mp4">Download the demo</a>.
+      </video>
+      <p>Reconstruction from mixed-camera, panoramic, and pinhole inputs.
+        Use the playback controls to pause, seek, or view fullscreen.
+        <a href="assets/demo.mp4" download>Download video (1080p)</a>.
+      </p>
+    </section>
 
     <section class="abstract page-width reveal" aria-label="Abstract">
       <details open>

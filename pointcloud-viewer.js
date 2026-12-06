@@ -15,7 +15,8 @@
   let manifestUrl = root.dataset.manifest;
   let currentScene = root.dataset.scene || 'Sun Temple';
   const requestedScene = new URLSearchParams(window.location.search).get('scene');
-  const requestedSceneButton = sceneButtons.find((button) => button.dataset.sceneKey === requestedScene);
+  const sceneKey = ['sun-temple', 'pool-terrace'].includes(requestedScene) ? 'panoramic-courtyard' : requestedScene === 'eth3d-office' ? '7scenes-office' : requestedScene;
+  const requestedSceneButton = sceneButtons.find((button) => button.dataset.sceneKey === sceneKey);
   if (requestedSceneButton) {
     manifestUrl = requestedSceneButton.dataset.manifest || manifestUrl;
     currentScene = requestedSceneButton.dataset.scene || currentScene;
@@ -46,6 +47,8 @@
     distance: 3.7,
     target: [0, 0, 0],
   });
+
+  let homeCamera = DEFAULT_CAMERA;
 
   const camera = {
     yaw: DEFAULT_CAMERA.yaw,
@@ -260,7 +263,9 @@
       gl.clearColor(1, 1, 1, 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-      const projection = perspective(43 * Math.PI / 180, panelWidth / panelHeight, 0.05, 80);
+      const aspect = panelWidth / panelHeight;
+      const fov = 2 * Math.atan(Math.tan(43 * Math.PI / 360) * Math.max(1, 1.18 / aspect));
+      const projection = perspective(fov, aspect, 0.05, 80);
       gl.uniformMatrix4fv(projectionLocation, false, projection);
       gl.uniform1f(pitchLocation, clouds[index].pitchRadians);
       gl.uniform1f(yawLocation, clouds[index].yawRadians);
@@ -285,10 +290,10 @@
   }
 
   function resetCamera() {
-    camera.yaw = DEFAULT_CAMERA.yaw;
-    camera.pitch = DEFAULT_CAMERA.pitch;
-    camera.distance = DEFAULT_CAMERA.distance;
-    camera.target = [...DEFAULT_CAMERA.target];
+    camera.yaw = homeCamera.yaw;
+    camera.pitch = homeCamera.pitch;
+    camera.distance = homeCamera.distance;
+    camera.target = [...homeCamera.target];
     requestDraw();
   }
 
@@ -301,7 +306,9 @@
       label.textContent = manifest.methods[index]?.label || '';
     });
     if (sceneCaption) sceneCaption.textContent = `${manifest.scene} · ${manifest.dataset || ''}`.replace(/ · $/, '');
-    if (inputCount) inputCount.textContent = `${manifest.inputViews.length} ${manifest.inputLabel || 'input views'}`;
+    if (inputCount) inputCount.textContent = manifest.sourceViewCount > manifest.inputViews.length
+      ? `${manifest.inputViews.length} of ${manifest.sourceViewCount} ${manifest.inputLabel || 'input views'}`
+      : `${manifest.inputViews.length} ${manifest.inputLabel || 'input views'}`;
     if (!inputStrip) return;
     inputStrip.replaceChildren(...manifest.inputViews.map((view, index) => {
       const figure = document.createElement('figure');
@@ -381,6 +388,7 @@
       const manifest = await manifestResponse.json();
       const baseUrl = new URL(nextManifestUrl, window.location.href);
       const completed = { count: 0 };
+      if (request !== sceneRequest) return;
       updateLoading(0, manifest.methods.length);
       const nextClouds = await Promise.all(
         manifest.methods.map((method) => fetchCloud(baseUrl, method, completed, manifest.methods.length))
@@ -393,6 +401,8 @@
       clouds = nextClouds;
       manifestUrl = nextManifestUrl;
       root.dataset.scene = sceneName;
+      homeCamera = manifest.camera || DEFAULT_CAMERA;
+      canvas.setAttribute('aria-label', `Synchronized interactive comparison of four ${manifest.scene} point-cloud reconstructions`);
       updateSceneMetadata(manifest, baseUrl);
       loaded = true;
       root.dataset.loaded = 'true';
@@ -467,7 +477,7 @@
     button.addEventListener('click', () => {
       const nextManifest = button.dataset.manifest;
       const nextScene = button.dataset.scene;
-      if (!nextManifest || !nextScene || nextManifest === manifestUrl) return;
+      if (!nextManifest || !nextScene || (button.getAttribute('aria-pressed') === 'true' && root.dataset.loaded !== 'error')) return;
       sceneButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
       loadScene(nextManifest, nextScene);
     });

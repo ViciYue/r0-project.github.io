@@ -1,0 +1,69 @@
+{
+  "scene": "Courtyard",
+  "dataset": "Matterport3D",
+  "inputLabel": "input views",
+  "sourceViewCount": 8,
+  "inputViews": [
+    "inputs/0000.webp",
+    "inputs/0001.webp",
+    "inputs/0002.webp",
+    "inputs/0003.webp",
+    "inputs/0004.webp",
+    "inputs/0005.webp",
+    "inputs/0006.webp",
+    "inputs/0007.webp"
+  ],
+  "camera": {
+    "yaw": 2.2,
+    "pitch": -0.7,
+    "distance": 3.5,
+    "target": [
+      0,
+      0,
+      0
+    ]
+  },
+  "normalization": "One rigid orientation and robust uniform scale per prediction for display. Predicted shapes and relative camera poses are unchanged.",
+  "source": {
+    "group": "matterport3d__ARNzJeq3xxb__same_level_graph_v1__g01",
+    "inputHashes": [
+      "9edfcea7ec5cefd3f196556e6215e36c51f4b246c631d555dc749f4cd2aefabc",
+      "2d5b30c975841fa3b9f4282fa8593e53eda7017bb994355668e0515359a1661e",
+      "83af168dfe957eed69c9fb18451ed5b1204f049995ac637138680aae8c92cd5d",
+      "8e9b6a1e187c79e29e05185cc645f379bdb8bb3dd4b689b76c0ebbe46834720b",
+      "9773a7d815e9a563201fd0ae909eadf0c10b614fdaa976999fc98a2c910b3524",
+      "fdbbd6407cb405452df9d2898313e5c2eb3f7e1122df689114910558671fe297",
+      "0de682c39a075bd165039fa5de1834a0ec201273c1ec2f4b80cd36080523e001",
+      "ea036ad7dfcde08c3a1a43bb3a9daebdb2398d873d0afa61ed3db1bbb9d5e91c"
+    ],
+    "r0Checkpoint": "R0-518.pt",
+    "r0CheckpointSHA256": "757e5fe69d1b8119b0217acaa0eea9b6af30519f5e61b66490cd1ba1b3eff200",
+    "displayFilter": "Confidence filtering, 96.5th-percentile radial truncation, and statistical outlier removal (18 neighbors, 2 standard deviations); rigid orientation and uniform framing only. R0 confidence probability >= 0.30, matching archived display practice."
+  },
+  "methods": [
+    {
+      "label": "MapAnything",
+      "file": "mpa.bin",
+      "pointCount": 230000,
+      "ours": false
+    },
+    {
+      "label": "Pi3",
+      "file": "pi3.bin",
+      "pointCount": 230000,
+      "ours": false
+    },
+    {
+      "label": "VGGT-Ω",
+      "file": "omega.bin",
+      "pointCount": 230000,
+      "ours": false
+    },
+    {
+      "label": "R0",
+      "file": "r0.bin",
+      "pointCount": 230000,
+      "ours": true
+    }
+  ]
+}

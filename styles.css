@@ -83,6 +83,7 @@ sup { color: var(--blue); font-size: .65em; }
 
 .resource-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   margin-top: 24px;
@@ -161,6 +162,7 @@ section h2 {
   display: flex;
   justify-content: center;
   gap: 8px;
+  flex-wrap: wrap;
   margin: -18px 0 18px;
 }
 .pointcloud-scenes button {
@@ -500,7 +502,7 @@ body:has(.qualitative-lightbox[open]) { overflow: hidden; }
 .result-tables { padding-bottom: 32px; }
 .results-nav {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-bottom: 1px solid var(--line);
 }
 
@@ -615,8 +617,15 @@ footer { padding: 40px 20px; color: #888; border-top: 1px solid var(--line-light
   .paper-header h1 { font-size: 34px; line-height: 1.14; }
   .authors { gap: 2px 14px; font-size: 16px; }
   .affiliations { display: block; }
+  .abstract-body { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .abstract-radar { grid-column: auto; width: min(300px, 100%); }
+  .abstract-copy { width: 100%; }
   section { padding-block: 45px; }
   .section-heading { margin-bottom: 28px; }
+
+  .pointcloud-canvas-wrap { height: clamp(360px, 111vw, 510px); }
+  .pointcloud-labels span { top: 9px; left: 9px; }
+  .results-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .key-results { grid-template-columns: 1fr; }
   .key-results div { border-right: 0; border-bottom: 1px solid var(--line); }
@@ -630,4 +639,8 @@ footer { padding: 40px 20px; color: #888; border-top: 1px solid var(--line-light
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .pointcloud-loading { transition: none; }
 }
+
+.table-scroll[data-arxiv-table="reconstruction_pinhole"] th,
+.table-scroll[data-arxiv-table="reconstruction_pinhole"] td { padding-left: 5px; padding-right: 5px; }

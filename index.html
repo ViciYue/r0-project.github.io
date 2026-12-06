@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="R0 is a camera-agnostic feed-forward 3D reconstruction model for arbitrary central cameras.">
+  <meta name="description" content="R0 reconstructs 3D geometry from arbitrary central-camera images without poses or calibration.">
   <title>R0: Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</title>
-  <link rel="stylesheet" href="styles.css?v=20261128-arxiv">
+  <link rel="stylesheet" href="styles.css?v=20261206">
 </head>
 <body>
   <main>
@@ -30,10 +30,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>
           Paper · Coming Soon
         </span>
-        <a class="resource-link" href="https://github.com/ViciYue/R0" target="_blank" rel="noopener noreferrer">
+        <a class="resource-link" href="https://github.com/AutoLab-SAI-SJTU/R0" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12"/></svg>
           Code
         </a>
+        <a class="resource-link" href="https://huggingface.co/CristinaVici/R0" target="_blank" rel="noopener noreferrer">Weights</a>
       </div>
     </header>
 
@@ -46,8 +47,7 @@
             <figcaption>Multi-task comparison from the arXiv teaser; higher is better.</figcaption>
           </figure>
           <div class="abstract-copy">
-            <p>Autonomous driving, robotics, and immersive VR/AR systems increasingly rely on fisheye and panoramic cameras for perception. However, existing feed-forward 3D reconstruction models are built on pinhole projection and degrade significantly on non-pinhole cameras. The root cause is that different cameras are treated as discrete categories, whereas all central cameras actually share the same ray space and differ only in how they unfold rays onto the image plane.</p>
-            <p>We present R0, to our knowledge the first camera-agnostic feed-forward reconstruction model trained at scale across pinhole, fisheye, and panoramic cameras. By predicting a continuous ray field, constructing spherical neighborhood sampling, and conditioning cross-view attention on relative geometry, R0 unifies sampling, interaction, and output before projection. It natively handles different fields of view and unfolding functions without requiring camera intrinsics, projection type, or undistortion at inference. Results on pinhole, fisheye, panoramic, and heterogeneous cameras show that R0 achieves state-of-the-art performance on non-pinhole data while remaining competitive on pinhole data.</p>
+            <p>Feed-forward 3D reconstruction models increasingly recover scene geometry and camera poses from images, yet their generalization across camera projections remains limited. We present R0, a unified feed-forward model for arbitrary central cameras, including pinhole, fisheye, and panoramic cameras. R0 uses viewing rays and radial distances as a shared geometric representation across projections. Ray-Conditioned Encoding predicts ray and support fields to resample local observations into canonical angular neighborhoods. Geometry-Guided Decoding uses an initial reconstruction to guide feature interactions through estimated 3D relations, and a ray-radial head predicts the final geometry. Trained on 31 data sources, R0 is evaluated on dense reconstruction, camera pose estimation, monocular depth, and video depth, with additional analyses of heterogeneous-camera inputs and cross-projection consistency. R0 substantially improves non-pinhole geometry while remaining competitive on pinhole benchmarks. On FIORD, it raises pose AUC@30° from 44.401 for the strongest compared general-purpose baseline to 87.052. Controlled ablations under a matched training budget support the benefits of ray-conditioned encoding and geometry-guided decoding beyond mixed-camera fine-tuning. These results demonstrate strong geometric reconstruction across diverse cameras within a single feed-forward model.</p>
           </div>
         </div>
       </details>
@@ -57,13 +57,13 @@
       <div class="section-heading">
         <h2 id="video-demo-title">RECONSTRUCTION DEMO</h2>
       </div>
-      <video controls playsinline preload="metadata" poster="assets/demo-poster.png" aria-label="R0 reconstruction demo" width="1920" height="1080">
-        <source src="assets/demo.mp4" type="video/mp4">
-        Your browser does not support embedded video. <a href="assets/demo.mp4">Download the demo</a>.
+      <video controls playsinline preload="metadata" poster="assets/demo-poster.png?v=86c51b9d" aria-label="R0 reconstruction demo" width="1920" height="1080">
+        <source src="assets/demo.mp4?v=86c51b9d" type="video/mp4">
+        Your browser does not support embedded video. <a href="assets/demo.mp4?v=86c51b9d">Download the demo</a>.
       </video>
-      <p>Reconstruction from mixed-camera, panoramic, and pinhole inputs.
+      <p>Full 50-second demo: reconstruction from fisheye, panoramic, pinhole, and mixed-camera inputs.
         Use the playback controls to pause, seek, or view fullscreen.
-        <a href="assets/demo.mp4" download>Download video (1080p)</a>.
+        <a href="assets/demo.mp4?v=86c51b9d" download>Download video (1080p)</a>.
       </p>
     </section>
 
@@ -73,43 +73,43 @@
         <p>Drag to rotate · Scroll to zoom · Right-drag to pan · Double-click to reset</p>
       </div>
       <div class="pointcloud-scenes reveal" aria-label="Interactive visualization scenes">
-        <button type="button" aria-pressed="true" data-pointcloud-scene data-scene-key="sun-temple" data-manifest="assets/pointclouds/sun-temple/manifest.json?v=20261021-7" data-scene="Sun Temple · OB3D">Sun Temple · OB3D</button>
-        <button type="button" aria-pressed="false" data-pointcloud-scene data-scene-key="eth3d-office" data-manifest="assets/pointclouds/eth3d-office/manifest.json?v=20261021-15" data-scene="Office · ETH3D">Office · ETH3D</button>
-        <button type="button" aria-pressed="false" data-pointcloud-scene data-scene-key="fiord-kitchen-in-000" data-manifest="assets/pointclouds/fiord-kitchen-in-000/manifest.json?v=20261021-8" data-scene="Kitchen · FIORD">Kitchen · FIORD</button>
+        <button type="button" aria-pressed="true" data-pointcloud-scene data-scene-key="shopping-arcade" data-manifest="assets/pointclouds/shopping-arcade/manifest.json?v=20261206" data-scene="Shopping Arcade · OverMaps-360Cam">Shopping Arcade · OverMaps-360Cam</button>
+        <button type="button" aria-pressed="false" data-pointcloud-scene data-scene-key="7scenes-office" data-manifest="assets/pointclouds/7scenes-office/manifest.json?v=20261206" data-scene="Office · 7-Scenes Dense">Office · 7-Scenes Dense</button>
+        <button type="button" aria-pressed="false" data-pointcloud-scene data-scene-key="panoramic-courtyard" data-manifest="assets/pointclouds/panoramic-courtyard/manifest.json?v=20261206" data-scene="Courtyard · Matterport3D">Courtyard · Matterport3D</button>
       </div>
-      <div class="pointcloud-viewer reveal" data-pointcloud-viewer data-manifest="assets/pointclouds/sun-temple/manifest.json?v=20261021-7" data-scene="Sun Temple · OB3D">
+      <div class="pointcloud-viewer reveal" data-pointcloud-viewer data-manifest="assets/pointclouds/shopping-arcade/manifest.json?v=20261206" data-scene="Shopping Arcade · OverMaps-360Cam">
         <div class="pointcloud-canvas-wrap">
-          <canvas data-pointcloud-canvas tabindex="0" aria-label="Synchronized interactive comparison of four Sun Temple point-cloud reconstructions"></canvas>
+          <canvas data-pointcloud-canvas tabindex="0" aria-label="Synchronized interactive comparison of four Shopping Arcade point-cloud reconstructions"></canvas>
           <div class="pointcloud-labels" aria-hidden="true">
-            <div><span>VGGT</span></div>
+            <div><span>MapAnything</span></div>
             <div><span>Pi3</span></div>
             <div><span>VGGT-Ω</span></div>
             <div class="ours"><span>R0</span></div>
           </div>
           <div class="pointcloud-loading" data-pointcloud-loading role="status" aria-live="polite">
             <i></i>
-            <span>Loading Sun Temple · 0 / 4</span>
+            <span>Loading Shopping Arcade · 0 / 4</span>
           </div>
           <p class="pointcloud-error" data-pointcloud-error hidden>Interactive visualization is unavailable in this browser.</p>
         </div>
           <div class="pointcloud-inputs">
             <div class="pointcloud-inputs-heading">
               <strong>INPUT VIEWS</strong>
-              <span data-pointcloud-input-count>8 panoramic observations</span>
+              <span data-pointcloud-input-count>8 of 28 fisheye inputs</span>
             </div>
           <div class="pointcloud-input-strip" data-pointcloud-input-strip>
-            <figure><img src="assets/pointclouds/sun-temple/inputs/0000.webp?v=20261021-5" alt="Sun Temple input view 1" loading="lazy" decoding="async"></figure>
-            <figure><img src="assets/pointclouds/sun-temple/inputs/0001.webp?v=20261021-5" alt="Sun Temple input view 2" loading="lazy" decoding="async"></figure>
-            <figure><img src="assets/pointclouds/sun-temple/inputs/0002.webp?v=20261021-5" alt="Sun Temple input view 3" loading="lazy" decoding="async"></figure>
-            <figure><img src="assets/pointclouds/sun-temple/inputs/0003.webp?v=20261021-5" alt="Sun Temple input view 4" loading="lazy" decoding="async"></figure>
-            <figure><img src="assets/pointclouds/sun-temple/inputs/0004.webp?v=20261021-5" alt="Sun Temple input view 5" loading="lazy" decoding="async"></figure>
-            <figure><img src="assets/pointclouds/sun-temple/inputs/0005.webp?v=20261021-5" alt="Sun Temple input view 6" loading="lazy" decoding="async"></figure>
-            <figure><img src="assets/pointclouds/sun-temple/inputs/0006.webp?v=20261021-5" alt="Sun Temple input view 7" loading="lazy" decoding="async"></figure>
-            <figure><img src="assets/pointclouds/sun-temple/inputs/0007.webp?v=20261021-5" alt="Sun Temple input view 8" loading="lazy" decoding="async"></figure>
+            <figure><img src="assets/pointclouds/shopping-arcade/inputs/0000.webp" alt="Shopping Arcade input view 1" loading="lazy" decoding="async"></figure>
+            <figure><img src="assets/pointclouds/shopping-arcade/inputs/0001.webp" alt="Shopping Arcade input view 2" loading="lazy" decoding="async"></figure>
+            <figure><img src="assets/pointclouds/shopping-arcade/inputs/0002.webp" alt="Shopping Arcade input view 3" loading="lazy" decoding="async"></figure>
+            <figure><img src="assets/pointclouds/shopping-arcade/inputs/0003.webp" alt="Shopping Arcade input view 4" loading="lazy" decoding="async"></figure>
+            <figure><img src="assets/pointclouds/shopping-arcade/inputs/0004.webp" alt="Shopping Arcade input view 5" loading="lazy" decoding="async"></figure>
+            <figure><img src="assets/pointclouds/shopping-arcade/inputs/0005.webp" alt="Shopping Arcade input view 6" loading="lazy" decoding="async"></figure>
+            <figure><img src="assets/pointclouds/shopping-arcade/inputs/0006.webp" alt="Shopping Arcade input view 7" loading="lazy" decoding="async"></figure>
+            <figure><img src="assets/pointclouds/shopping-arcade/inputs/0007.webp" alt="Shopping Arcade input view 8" loading="lazy" decoding="async"></figure>
           </div>
         </div>
         <div class="pointcloud-footer">
-          <span><i></i> <b data-pointcloud-scene-caption>Sun Temple · OB3D</b></span>
+          <span><i></i> <b data-pointcloud-scene-caption>Shopping Arcade · OverMaps-360Cam</b></span>
           <button type="button" data-pointcloud-reset>Reset view</button>
         </div>
       </div>
@@ -121,8 +121,8 @@
         <p>R0 delivers its largest gains under fisheye, panoramic, and heterogeneous camera settings while preserving strong pinhole performance.</p>
       </div>
       <div class="key-results reveal">
-        <div><strong>+83.6%</strong><span>FIORD Pose AUC@30°</span></div>
-        <div><strong>−83.6%</strong><span>Matterport3D Completeness Error</span></div>
+        <div><strong>+96.1%</strong><span>FIORD Pose AUC@30°</span></div>
+        <div><strong>−84.9%</strong><span>Matterport3D Completeness Error</span></div>
         <div><strong>+36.4%</strong><span>ScanNet++ Pose AUC@30°</span></div>
       </div>
       <p class="key-results-note reveal">Relative changes from the best baseline in each arXiv table. Bold: best; underline: second best (including ties).</p>
@@ -139,33 +139,33 @@
           <p>Accuracy and completeness are lower-is-better; normal consistency is higher-is-better.</p>
           <h4>Panoramic reconstruction</h4>
           <div class="table-scroll" data-arxiv-table="reconstruction_nonpinhole">
-            <table>
-              <thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Matterport3D (ERP)</th><th colspan="3" scope="colgroup">Stanford 2D-3D-S (ERP)</th><th colspan="3" scope="colgroup">Holo360D (ERP)</th></tr><tr><th scope="col">Acc. ↓</th><th scope="col">Comp. ↓</th><th scope="col">NC ↑</th><th scope="col">Acc. ↓</th><th scope="col">Comp. ↓</th><th scope="col">NC ↑</th><th scope="col">Acc. ↓</th><th scope="col">Comp. ↓</th><th scope="col">NC ↑</th></tr></thead>
-              <tbody>
-                <tr><td>VGGT</td><td>0.599</td><td>2.648</td><td>0.526</td><td><span class="rank-second">0.640</span></td><td>2.325</td><td>0.516</td><td>17.919</td><td>8.845</td><td>0.557</td></tr>
-                <tr><td>Pi3</td><td>1.373</td><td>1.512</td><td>0.534</td><td>2.947</td><td>1.869</td><td>0.582</td><td><span class="rank-second">7.265</span></td><td><span class="rank-second">2.066</span></td><td>0.574</td></tr>
-                <tr><td>MapAnything</td><td>0.727</td><td>1.385</td><td>0.536</td><td>1.236</td><td>1.515</td><td>0.543</td><td>7.284</td><td>4.332</td><td>0.535</td></tr>
-                <tr><td>Depth Anything 3</td><td>1.083</td><td><span class="rank-second">1.279</span></td><td><span class="rank-second">0.547</span></td><td>1.034</td><td>1.428</td><td>0.543</td><td>9.767</td><td>2.936</td><td>0.549</td></tr>
-                <tr><td>Pi3X</td><td>1.261</td><td>2.275</td><td>0.542</td><td>6.494</td><td>7.017</td><td><span class="rank-second">0.604</span></td><td>73.883</td><td>3.430</td><td>0.569</td></tr>
-                <tr><td>VGGT-Ω</td><td><span class="rank-second">0.574</span></td><td>1.428</td><td>0.544</td><td>0.670</td><td><span class="rank-second">1.283</span></td><td>0.557</td><td>8.956</td><td>2.473</td><td><span class="rank-second">0.576</span></td></tr>
-                <tr class="ours"><td>R0 (Ours)</td><td><b>0.276</b></td><td><b>0.210</b></td><td><b>0.758</b></td><td><b>0.474</b></td><td><b>0.582</b></td><td><b>0.642</b></td><td><b>2.702</b></td><td><b>1.299</b></td><td><b>0.724</b></td></tr>
-              </tbody>
-            </table>
+<table>
+<thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Matterport3D (ERP)</th><th colspan="3" scope="colgroup">Stanford 2D-3D-S (ERP)</th><th colspan="3" scope="colgroup">Holo360D (ERP)</th></tr><tr><th scope="col">Acc.&nbsp;↓</th><th scope="col">Comp.&nbsp;↓</th><th scope="col">NC&nbsp;↑</th><th scope="col">Acc.&nbsp;↓</th><th scope="col">Comp.&nbsp;↓</th><th scope="col">NC&nbsp;↑</th><th scope="col">Acc.&nbsp;↓</th><th scope="col">Comp.&nbsp;↓</th><th scope="col">NC&nbsp;↑</th></tr></thead>
+<tbody>
+<tr><td>VGGT</td><td>0.599</td><td>2.648</td><td>0.526</td><td><span class="rank-second">0.640</span></td><td>2.325</td><td>0.516</td><td>17.919</td><td>8.845</td><td>0.557</td></tr>
+<tr><td>Pi3</td><td>1.373</td><td>1.512</td><td>0.534</td><td>2.947</td><td>1.869</td><td>0.582</td><td><span class="rank-second">7.265</span></td><td><span class="rank-second">2.066</span></td><td>0.574</td></tr>
+<tr><td>MapAnything</td><td>0.727</td><td>1.385</td><td>0.536</td><td>1.236</td><td>1.515</td><td>0.543</td><td>7.284</td><td>4.332</td><td>0.535</td></tr>
+<tr><td>Depth Anything 3</td><td>1.083</td><td><span class="rank-second">1.279</span></td><td><span class="rank-second">0.547</span></td><td>1.034</td><td>1.428</td><td>0.543</td><td>9.767</td><td>2.936</td><td>0.549</td></tr>
+<tr><td>Pi3X</td><td>1.261</td><td>2.275</td><td>0.542</td><td>6.494</td><td>7.017</td><td><span class="rank-second">0.604</span></td><td>73.883</td><td>3.430</td><td>0.569</td></tr>
+<tr><td>VGGT-Ω</td><td><span class="rank-second">0.574</span></td><td>1.428</td><td>0.544</td><td>0.670</td><td><span class="rank-second">1.283</span></td><td>0.557</td><td>8.956</td><td>2.473</td><td><span class="rank-second">0.576</span></td></tr>
+<tr class="ours"><td>R0 (Ours)</td><td><b>0.254</b></td><td><b>0.193</b></td><td><b>0.776</b></td><td><b>0.474</b></td><td><b>0.582</b></td><td><b>0.642</b></td><td><b>2.702</b></td><td><b>1.299</b></td><td><b>0.724</b></td></tr>
+</tbody>
+</table>
           </div>
           <h4>Pinhole reconstruction</h4>
           <div class="table-scroll" data-arxiv-table="reconstruction_pinhole">
-            <table>
-              <thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">ETH3D</th><th colspan="3" scope="colgroup">7-Scenes Sparse</th><th colspan="3" scope="colgroup">7-Scenes Dense</th></tr><tr><th scope="col">Acc. ↓</th><th scope="col">Comp. ↓</th><th scope="col">NC ↑</th><th scope="col">Acc. ↓</th><th scope="col">Comp. ↓</th><th scope="col">NC ↑</th><th scope="col">Acc. ↓</th><th scope="col">Comp. ↓</th><th scope="col">NC ↑</th></tr></thead>
-              <tbody>
-                <tr><td>VGGT</td><td>0.293</td><td>0.338</td><td>0.859</td><td><span class="rank-second">0.043</span></td><td><span class="rank-second">0.060</span></td><td><b>0.766</b></td><td>0.019</td><td>0.027</td><td>0.693</td></tr>
-                <tr><td>Pi3</td><td>0.197</td><td>0.213</td><td>0.882</td><td>0.045</td><td>0.071</td><td>0.747</td><td><b>0.013</b></td><td><span class="rank-second">0.016</span></td><td><span class="rank-second">0.694</span></td></tr>
-                <tr><td>MapAnything</td><td>0.480</td><td>0.575</td><td>0.802</td><td>0.098</td><td>0.162</td><td>0.707</td><td>0.061</td><td>0.048</td><td>0.658</td></tr>
-                <tr><td>Depth Anything 3</td><td>0.317</td><td>0.391</td><td>0.825</td><td>0.056</td><td>0.069</td><td>0.737</td><td>0.021</td><td>0.023</td><td>0.679</td></tr>
-                <tr><td>Pi3X</td><td>0.184</td><td>0.201</td><td><b>0.900</b></td><td>0.053</td><td>0.081</td><td><span class="rank-second">0.751</span></td><td><b>0.013</b></td><td>0.017</td><td><b>0.697</b></td></tr>
-                <tr><td>VGGT-Ω</td><td><span class="rank-second">0.173</span></td><td><span class="rank-second">0.191</span></td><td><span class="rank-second">0.896</span></td><td><b>0.040</b></td><td><b>0.052</b></td><td>0.746</td><td>0.029</td><td>0.030</td><td>0.673</td></tr>
-                <tr class="ours"><td>R0 (Ours)</td><td><b>0.160</b></td><td><b>0.110</b></td><td>0.875</td><td>0.044</td><td>0.071</td><td>0.731</td><td><span class="rank-second">0.015</span></td><td><b>0.012</b></td><td>0.676</td></tr>
-              </tbody>
-            </table>
+<table>
+<thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">TUM Sparse</th><th colspan="3" scope="colgroup">TUM Dense</th><th colspan="3" scope="colgroup">7-Scenes Sparse</th><th colspan="3" scope="colgroup">7-Scenes Dense</th></tr><tr><th scope="col">Acc.&nbsp;↓</th><th scope="col">Comp.&nbsp;↓</th><th scope="col">NC&nbsp;↑</th><th scope="col">Acc.&nbsp;↓</th><th scope="col">Comp.&nbsp;↓</th><th scope="col">NC&nbsp;↑</th><th scope="col">Acc.&nbsp;↓</th><th scope="col">Comp.&nbsp;↓</th><th scope="col">NC&nbsp;↑</th><th scope="col">Acc.&nbsp;↓</th><th scope="col">Comp.&nbsp;↓</th><th scope="col">NC&nbsp;↑</th></tr></thead>
+<tbody>
+<tr><td>VGGT</td><td>0.0762</td><td>0.0888</td><td><span class="rank-second">0.7876</span></td><td>0.0262</td><td>0.0393</td><td>0.7702</td><td><span class="rank-second">0.043</span></td><td><span class="rank-second">0.060</span></td><td><b>0.766</b></td><td>0.019</td><td>0.027</td><td>0.693</td></tr>
+<tr><td>Pi3</td><td><b>0.0446</b></td><td>0.0762</td><td><b>0.8055</b></td><td><span class="rank-second">0.0239</span></td><td><span class="rank-second">0.0330</span></td><td><span class="rank-second">0.7777</span></td><td>0.045</td><td>0.071</td><td>0.747</td><td><b>0.013</b></td><td><span class="rank-second">0.016</span></td><td><span class="rank-second">0.694</span></td></tr>
+<tr><td>MapAnything</td><td>0.0853</td><td>0.2169</td><td>0.7518</td><td>0.0350</td><td>0.0459</td><td>0.7107</td><td>0.098</td><td>0.162</td><td>0.707</td><td>0.061</td><td>0.048</td><td>0.658</td></tr>
+<tr><td>Depth Anything 3</td><td>0.0673</td><td><span class="rank-second">0.0750</span></td><td>0.7740</td><td>0.0298</td><td>0.0369</td><td>0.7420</td><td>0.056</td><td>0.069</td><td>0.737</td><td>0.021</td><td>0.023</td><td>0.679</td></tr>
+<tr><td>Pi3X</td><td>0.0775</td><td>0.0767</td><td>0.7821</td><td><b>0.0236</b></td><td>0.0343</td><td><b>0.7808</b></td><td>0.053</td><td>0.081</td><td><span class="rank-second">0.751</span></td><td><b>0.013</b></td><td>0.017</td><td><b>0.697</b></td></tr>
+<tr><td>VGGT-Ω</td><td>0.0858</td><td>0.0786</td><td>0.7649</td><td>0.0250</td><td>0.0357</td><td>0.7658</td><td><b>0.040</b></td><td><b>0.052</b></td><td>0.746</td><td>0.029</td><td>0.030</td><td>0.673</td></tr>
+<tr class="ours"><td>R0 (Ours)</td><td><span class="rank-second">0.0500</span></td><td><b>0.0672</b></td><td>0.7774</td><td>0.0271</td><td><b>0.0323</b></td><td>0.7367</td><td>0.049</td><td>0.079</td><td>0.719</td><td><span class="rank-second">0.015</span></td><td><b>0.012</b></td><td>0.665</td></tr>
+</tbody>
+</table>
           </div>
         </section>
 
@@ -174,33 +174,33 @@
           <p>AUC@30° is higher-is-better. RRE/RTE and trajectory ATE/RPE errors are lower-is-better.</p>
           <h4>Fisheye and panoramic pose</h4>
           <div class="table-scroll" data-arxiv-table="pose_nonpinhole">
-            <table>
-              <thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">SMERF (Fisheye)</th><th colspan="3" scope="colgroup">FIORD (Fisheye)</th><th colspan="3" scope="colgroup">OB3D (ERP)</th></tr><tr><th scope="col">AUC@30° ↑</th><th scope="col">RRE (°) ↓</th><th scope="col">RTE (°) ↓</th><th scope="col">AUC@30° ↑</th><th scope="col">RRE (°) ↓</th><th scope="col">RTE (°) ↓</th><th scope="col">AUC@30° ↑</th><th scope="col">RRE (°) ↓</th><th scope="col">RTE (°) ↓</th></tr></thead>
-              <tbody>
-                <tr><td>Pi3</td><td>41.292</td><td>20.221</td><td><span class="rank-second">15.550</span></td><td><span class="rank-second">44.401</span></td><td>18.273</td><td><span class="rank-second">16.056</span></td><td>21.657</td><td>26.474</td><td>29.838</td></tr>
-                <tr><td>Pi3X</td><td><span class="rank-second">42.224</span></td><td>21.204</td><td>16.019</td><td>40.468</td><td>19.945</td><td>17.485</td><td><span class="rank-second">24.282</span></td><td>26.398</td><td><span class="rank-second">26.598</span></td></tr>
-                <tr><td>VGGT</td><td>20.617</td><td>36.015</td><td>27.731</td><td>40.580</td><td>20.207</td><td>18.445</td><td>22.520</td><td><span class="rank-second">25.673</span></td><td>27.400</td></tr>
-                <tr><td>VGGT-Ω</td><td>36.547</td><td><span class="rank-second">19.620</span></td><td>16.793</td><td>42.912</td><td>18.727</td><td>16.842</td><td>17.136</td><td>28.119</td><td>34.512</td></tr>
-                <tr><td>MapAnything</td><td>21.307</td><td>30.609</td><td>26.065</td><td>42.230</td><td><span class="rank-second">18.256</span></td><td>17.824</td><td>20.903</td><td>26.952</td><td>28.656</td></tr>
-                <tr><td>Depth Anything 3</td><td>14.411</td><td>43.948</td><td>29.867</td><td>41.695</td><td>18.463</td><td>16.503</td><td>16.379</td><td>31.243</td><td>35.198</td></tr>
-                <tr class="ours"><td>R0 (Ours)</td><td><b>61.790</b></td><td><b>15.075</b></td><td><b>10.139</b></td><td><b>81.532</b></td><td><b>2.479</b></td><td><b>5.737</b></td><td><b>72.860</b></td><td><b>3.900</b></td><td><b>8.593</b></td></tr>
-              </tbody>
-            </table>
+<table>
+<thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">SMERF (Fisheye)</th><th colspan="3" scope="colgroup">FIORD (Fisheye)</th><th colspan="3" scope="colgroup">OB3D (ERP)</th></tr><tr><th scope="col">AUC@30°&nbsp;↑</th><th scope="col">RRE&nbsp;(°)&nbsp;↓</th><th scope="col">RTE&nbsp;(°)&nbsp;↓</th><th scope="col">AUC@30°&nbsp;↑</th><th scope="col">RRE&nbsp;(°)&nbsp;↓</th><th scope="col">RTE&nbsp;(°)&nbsp;↓</th><th scope="col">AUC@30°&nbsp;↑</th><th scope="col">RRE&nbsp;(°)&nbsp;↓</th><th scope="col">RTE&nbsp;(°)&nbsp;↓</th></tr></thead>
+<tbody>
+<tr><td>Pi3</td><td>41.292</td><td>20.221</td><td><span class="rank-second">15.550</span></td><td><span class="rank-second">44.401</span></td><td>18.273</td><td><span class="rank-second">16.056</span></td><td>21.657</td><td>26.474</td><td>29.838</td></tr>
+<tr><td>Pi3X</td><td><span class="rank-second">42.224</span></td><td>21.204</td><td>16.019</td><td>40.468</td><td>19.945</td><td>17.485</td><td><span class="rank-second">24.282</span></td><td>26.398</td><td><span class="rank-second">26.598</span></td></tr>
+<tr><td>VGGT</td><td>20.617</td><td>36.015</td><td>27.731</td><td>40.580</td><td>20.207</td><td>18.445</td><td>22.520</td><td><span class="rank-second">25.673</span></td><td>27.400</td></tr>
+<tr><td>VGGT-Ω</td><td>36.547</td><td><span class="rank-second">19.620</span></td><td>16.793</td><td>42.912</td><td>18.727</td><td>16.842</td><td>17.136</td><td>28.119</td><td>34.512</td></tr>
+<tr><td>MapAnything</td><td>21.307</td><td>30.609</td><td>26.065</td><td>42.230</td><td><span class="rank-second">18.256</span></td><td>17.824</td><td>20.903</td><td>26.952</td><td>28.656</td></tr>
+<tr><td>Depth Anything 3</td><td>14.411</td><td>43.948</td><td>29.867</td><td>41.695</td><td>18.463</td><td>16.503</td><td>16.379</td><td>31.243</td><td>35.198</td></tr>
+<tr class="ours"><td>R0 (Ours)</td><td><b>63.135</b></td><td><b>13.559</b></td><td><b>9.952</b></td><td><b>87.052</b></td><td><b>2.261</b></td><td><b>3.945</b></td><td><b>73.485</b></td><td><b>4.429</b></td><td><b>7.940</b></td></tr>
+</tbody>
+</table>
           </div>
           <h4>Additional camera pose benchmarks</h4>
           <div class="table-scroll" data-arxiv-table="pose_additional">
-            <table>
-              <thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Sintel (Pinhole)</th><th colspan="3" scope="colgroup">ETH3D (Pinhole)</th><th colspan="3" scope="colgroup">ScanNet++ (DSLR Fisheye)</th></tr><tr><th scope="col">ATE ↓</th><th scope="col">RPE-T ↓</th><th scope="col">RPE-R ↓</th><th scope="col">AUC@30° ↑</th><th scope="col">RRE (°) ↓</th><th scope="col">RTE (°) ↓</th><th scope="col">AUC@30° ↑</th><th scope="col">RRE (°) ↓</th><th scope="col">RTE (°) ↓</th></tr></thead>
-              <tbody>
-                <tr><td>Pi3</td><td><b>0.074</b></td><td><span class="rank-second">0.039</span></td><td><span class="rank-second">0.279</span></td><td>67.365</td><td><span class="rank-second">2.714</span></td><td>12.860</td><td>50.700</td><td>8.697</td><td>15.693</td></tr>
-                <tr><td>Pi3X</td><td>0.125</td><td>0.041</td><td>0.295</td><td><span class="rank-second">72.631</span></td><td>3.173</td><td><span class="rank-second">10.534</span></td><td>51.400</td><td><span class="rank-second">8.564</span></td><td><span class="rank-second">15.206</span></td></tr>
-                <tr><td>VGGT</td><td>0.172</td><td>0.062</td><td>0.471</td><td>65.109</td><td>4.566</td><td>14.830</td><td>38.500</td><td>12.390</td><td>20.487</td></tr>
-                <tr><td>VGGT-Ω</td><td>0.102</td><td><b>0.033</b></td><td><b>0.222</b></td><td><b>81.595</b></td><td><b>1.527</b></td><td><b>7.591</b></td><td>46.100</td><td>12.188</td><td>15.225</td></tr>
-                <tr><td>MapAnything</td><td>0.226</td><td>0.077</td><td>0.642</td><td>59.424</td><td>15.428</td><td>18.655</td><td><span class="rank-second">51.500</span></td><td>8.575</td><td>16.009</td></tr>
-                <tr><td>Depth Anything 3</td><td>0.114</td><td>0.056</td><td>0.469</td><td>61.967</td><td>11.536</td><td>17.765</td><td>32.400</td><td>17.592</td><td>20.142</td></tr>
-                <tr class="ours"><td>R0 (Ours)</td><td><span class="rank-second">0.092</span></td><td>0.049</td><td>0.506</td><td>72.329</td><td>2.881</td><td>11.303</td><td><b>70.252</b></td><td><b>5.201</b></td><td><b>8.653</b></td></tr>
-              </tbody>
-            </table>
+<table>
+<thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Sintel (Pinhole)</th><th colspan="3" scope="colgroup">ETH3D (Pinhole)</th><th colspan="3" scope="colgroup">ScanNet++ (DSLR Fisheye)</th></tr><tr><th scope="col">ATE&nbsp;↓</th><th scope="col">RPE-T&nbsp;↓</th><th scope="col">RPE-R&nbsp;↓</th><th scope="col">AUC@30°&nbsp;↑</th><th scope="col">RRE&nbsp;(°)&nbsp;↓</th><th scope="col">RTE&nbsp;(°)&nbsp;↓</th><th scope="col">AUC@30°&nbsp;↑</th><th scope="col">RRE&nbsp;(°)&nbsp;↓</th><th scope="col">RTE&nbsp;(°)&nbsp;↓</th></tr></thead>
+<tbody>
+<tr><td>Pi3</td><td><b>0.074</b></td><td><span class="rank-second">0.039</span></td><td><span class="rank-second">0.279</span></td><td>67.365</td><td><span class="rank-second">2.714</span></td><td>12.860</td><td>50.700</td><td>8.697</td><td>15.693</td></tr>
+<tr><td>Pi3X</td><td>0.125</td><td>0.041</td><td>0.295</td><td>72.631</td><td>3.173</td><td>10.534</td><td>51.400</td><td><span class="rank-second">8.564</span></td><td><span class="rank-second">15.206</span></td></tr>
+<tr><td>VGGT</td><td>0.172</td><td>0.062</td><td>0.471</td><td>65.109</td><td>4.566</td><td>14.830</td><td>38.500</td><td>12.390</td><td>20.487</td></tr>
+<tr><td>VGGT-Ω</td><td>0.102</td><td><b>0.033</b></td><td><b>0.222</b></td><td><b>81.595</b></td><td><b>1.527</b></td><td><b>7.591</b></td><td>46.100</td><td>12.188</td><td>15.225</td></tr>
+<tr><td>MapAnything</td><td>0.226</td><td>0.077</td><td>0.642</td><td>59.424</td><td>15.428</td><td>18.655</td><td><span class="rank-second">51.500</span></td><td>8.575</td><td>16.009</td></tr>
+<tr><td>Depth Anything 3</td><td>0.114</td><td>0.056</td><td>0.469</td><td>61.967</td><td>11.536</td><td>17.765</td><td>32.400</td><td>17.592</td><td>20.142</td></tr>
+<tr class="ours"><td>R0 (Ours)</td><td><span class="rank-second">0.100</span></td><td>0.053</td><td>0.534</td><td><span class="rank-second">73.441</span></td><td>2.799</td><td><span class="rank-second">10.354</span></td><td><b>70.252</b></td><td><b>5.201</b></td><td><b>8.653</b></td></tr>
+</tbody>
+</table>
           </div>
         </section>
 
@@ -209,18 +209,18 @@
           <p>Sequence-shared scale and shift alignment. AbsRel and RMSE are lower-is-better; δ1 is higher-is-better.</p>
           <h4>Video depth</h4>
           <div class="table-scroll" data-arxiv-table="depth_video">
-            <table>
-              <thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Bonn</th><th colspan="2" scope="colgroup">ScanNet</th><th colspan="3" scope="colgroup">Sintel</th></tr><tr><th scope="col">AbsRel ↓</th><th scope="col">RMSE ↓</th><th scope="col">δ1 ↑</th><th scope="col">AbsRel ↓</th><th scope="col">δ1 ↑</th><th scope="col">AbsRel ↓</th><th scope="col">RMSE ↓</th><th scope="col">δ1 ↑</th></tr></thead>
-              <tbody>
-                <tr><td>VGGT</td><td>0.049</td><td>0.249</td><td>0.974</td><td>0.038</td><td>0.984</td><td>0.226</td><td>5.565</td><td>0.683</td></tr>
-                <tr><td>Pi3</td><td>0.044</td><td>0.221</td><td><span class="rank-second">0.975</span></td><td><span class="rank-second">0.026</span></td><td>0.990</td><td><span class="rank-second">0.210</span></td><td><span class="rank-second">3.978</span></td><td><span class="rank-second">0.728</span></td></tr>
-                <tr><td>Pi3X</td><td><b>0.038</b></td><td><span class="rank-second">0.211</span></td><td><span class="rank-second">0.975</span></td><td><span class="rank-second">0.026</span></td><td><span class="rank-second">0.991</span></td><td><b>0.188</b></td><td>4.027</td><td><b>0.737</b></td></tr>
-                <tr><td>MapAnything</td><td>0.050</td><td>0.239</td><td><span class="rank-second">0.975</span></td><td>0.053</td><td>0.972</td><td>0.290</td><td>4.585</td><td>0.688</td></tr>
-                <tr><td>Depth Anything 3</td><td>0.049</td><td>0.223</td><td>0.973</td><td>0.053</td><td>0.966</td><td>0.266</td><td>5.490</td><td>0.654</td></tr>
-                <tr><td>VGGT-Ω</td><td>0.115</td><td>0.349</td><td>0.932</td><td>0.036</td><td>0.980</td><td>0.356</td><td>5.740</td><td>0.625</td></tr>
-                <tr class="ours"><td>R0 (Ours)</td><td><span class="rank-second">0.041</span></td><td><b>0.206</b></td><td><b>0.976</b></td><td><b>0.025</b></td><td><b>0.992</b></td><td>0.217</td><td><b>3.704</b></td><td>0.685</td></tr>
-              </tbody>
-            </table>
+<table>
+<thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Bonn</th><th colspan="2" scope="colgroup">ScanNet</th><th colspan="3" scope="colgroup">Sintel</th></tr><tr><th scope="col">AbsRel&nbsp;↓</th><th scope="col">RMSE&nbsp;↓</th><th scope="col">δ1&nbsp;↑</th><th scope="col">AbsRel&nbsp;↓</th><th scope="col">δ1&nbsp;↑</th><th scope="col">AbsRel&nbsp;↓</th><th scope="col">RMSE&nbsp;↓</th><th scope="col">δ1&nbsp;↑</th></tr></thead>
+<tbody>
+<tr><td>VGGT</td><td>0.049</td><td>0.249</td><td>0.974</td><td>0.038</td><td>0.984</td><td>0.226</td><td>5.565</td><td>0.683</td></tr>
+<tr><td>Pi3</td><td><span class="rank-second">0.044</span></td><td>0.221</td><td><span class="rank-second">0.975</span></td><td><span class="rank-second">0.026</span></td><td>0.990</td><td><span class="rank-second">0.210</span></td><td><b>3.978</b></td><td><span class="rank-second">0.728</span></td></tr>
+<tr><td>Pi3X</td><td><b>0.038</b></td><td><span class="rank-second">0.211</span></td><td><span class="rank-second">0.975</span></td><td><span class="rank-second">0.026</span></td><td><span class="rank-second">0.991</span></td><td><b>0.188</b></td><td><span class="rank-second">4.027</span></td><td><b>0.737</b></td></tr>
+<tr><td>MapAnything</td><td>0.050</td><td>0.239</td><td><span class="rank-second">0.975</span></td><td>0.053</td><td>0.972</td><td>0.290</td><td>4.585</td><td>0.688</td></tr>
+<tr><td>Depth Anything 3</td><td>0.049</td><td>0.223</td><td>0.973</td><td>0.053</td><td>0.966</td><td>0.266</td><td>5.490</td><td>0.654</td></tr>
+<tr><td>VGGT-Ω</td><td>0.115</td><td>0.349</td><td>0.932</td><td>0.036</td><td>0.980</td><td>0.356</td><td>5.740</td><td>0.625</td></tr>
+<tr class="ours"><td>R0 (Ours)</td><td><span class="rank-second">0.044</span></td><td><b>0.207</b></td><td><b>0.977</b></td><td><b>0.025</b></td><td><b>0.992</b></td><td>0.212</td><td>4.040</td><td>0.682</td></tr>
+</tbody>
+</table>
           </div>
         </section>
 
@@ -229,18 +229,18 @@
           <p>Per-image median-scale alignment. AbsRel and RMSE are lower-is-better; δ1 is higher-is-better.</p>
           <h4>Monocular depth</h4>
           <div class="table-scroll" data-arxiv-table="depth_monocular">
-            <table>
-              <thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Structured3D (Pinhole)</th><th colspan="3" scope="colgroup">OB3D (ERP)</th><th colspan="3" scope="colgroup">iBims-1 (Pinhole)</th></tr><tr><th scope="col">AbsRel ↓</th><th scope="col">RMSE ↓</th><th scope="col">δ1 ↑</th><th scope="col">AbsRel ↓</th><th scope="col">RMSE ↓</th><th scope="col">δ1 ↑</th><th scope="col">AbsRel ↓</th><th scope="col">RMSE ↓</th><th scope="col">δ1 ↑</th></tr></thead>
-              <tbody>
-                <tr><td>VGGT</td><td><span class="rank-second">0.155</span></td><td><b>0.278</b></td><td>0.889</td><td>0.203</td><td>1.672</td><td>0.672</td><td>0.050</td><td>0.341</td><td>0.963</td></tr>
-                <tr><td>Pi3</td><td>0.480</td><td>1.017</td><td>0.895</td><td><span class="rank-second">0.183</span></td><td><span class="rank-second">1.425</span></td><td><span class="rank-second">0.697</span></td><td><span class="rank-second">0.046</span></td><td>0.309</td><td>0.971</td></tr>
-                <tr><td>MapAnything</td><td>0.356</td><td>0.867</td><td>0.880</td><td>0.190</td><td>1.583</td><td>0.692</td><td>0.052</td><td>0.335</td><td>0.967</td></tr>
-                <tr><td>Depth Anything 3</td><td>0.177</td><td>0.307</td><td>0.882</td><td>0.215</td><td>1.707</td><td>0.641</td><td>0.054</td><td><span class="rank-second">0.306</span></td><td>0.967</td></tr>
-                <tr><td>VGGT-Ω</td><td>0.170</td><td>0.304</td><td>0.883</td><td>0.212</td><td>1.803</td><td>0.650</td><td>0.061</td><td>0.383</td><td>0.948</td></tr>
-                <tr><td>Pi3X</td><td>0.237</td><td>0.505</td><td><span class="rank-second">0.901</span></td><td>0.209</td><td>1.627</td><td>0.650</td><td><b>0.041</b></td><td><b>0.294</b></td><td><b>0.976</b></td></tr>
-                <tr class="ours"><td>R0 (Ours)</td><td><b>0.128</b></td><td><span class="rank-second">0.281</span></td><td><b>0.912</b></td><td><b>0.074</b></td><td><b>1.113</b></td><td><b>0.943</b></td><td>0.048</td><td>0.326</td><td><span class="rank-second">0.972</span></td></tr>
-              </tbody>
-            </table>
+<table>
+<thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Structured3D (Pinhole)</th><th colspan="3" scope="colgroup">OB3D (ERP)</th><th colspan="3" scope="colgroup">iBims-1 (Pinhole)</th></tr><tr><th scope="col">AbsRel&nbsp;↓</th><th scope="col">RMSE&nbsp;↓</th><th scope="col">δ1&nbsp;↑</th><th scope="col">AbsRel&nbsp;↓</th><th scope="col">RMSE&nbsp;↓</th><th scope="col">δ1&nbsp;↑</th><th scope="col">AbsRel&nbsp;↓</th><th scope="col">RMSE&nbsp;↓</th><th scope="col">δ1&nbsp;↑</th></tr></thead>
+<tbody>
+<tr><td>VGGT</td><td><span class="rank-second">0.155</span></td><td><b>0.278</b></td><td>0.889</td><td>0.203</td><td>1.672</td><td>0.672</td><td>0.050</td><td>0.341</td><td>0.963</td></tr>
+<tr><td>Pi3</td><td>0.480</td><td>1.017</td><td>0.895</td><td><span class="rank-second">0.183</span></td><td><span class="rank-second">1.425</span></td><td><span class="rank-second">0.697</span></td><td>0.046</td><td>0.309</td><td>0.971</td></tr>
+<tr><td>MapAnything</td><td>0.356</td><td>0.867</td><td>0.880</td><td>0.190</td><td>1.583</td><td>0.692</td><td>0.052</td><td>0.335</td><td>0.967</td></tr>
+<tr><td>Depth Anything 3</td><td>0.177</td><td>0.307</td><td>0.882</td><td>0.215</td><td>1.707</td><td>0.641</td><td>0.054</td><td>0.306</td><td>0.967</td></tr>
+<tr><td>VGGT-Ω</td><td>0.170</td><td>0.304</td><td>0.883</td><td>0.212</td><td>1.803</td><td>0.650</td><td>0.061</td><td>0.383</td><td>0.948</td></tr>
+<tr><td>Pi3X</td><td>0.237</td><td>0.505</td><td><span class="rank-second">0.901</span></td><td>0.209</td><td>1.627</td><td>0.650</td><td><b>0.041</b></td><td><b>0.294</b></td><td><span class="rank-second">0.976</span></td></tr>
+<tr class="ours"><td>R0 (Ours)</td><td><b>0.128</b></td><td><span class="rank-second">0.281</span></td><td><b>0.912</b></td><td><b>0.074</b></td><td><b>1.054</b></td><td><b>0.942</b></td><td><span class="rank-second">0.043</span></td><td><span class="rank-second">0.298</span></td><td><b>0.978</b></td></tr>
+</tbody>
+</table>
           </div>
         </section>
         </div>
@@ -252,19 +252,19 @@
       </div>
       <figure class="qualitative-result reveal">
         <h3>Qualitative Reconstruction</h3>
-        <p>Cross-camera projection reconstruction on Matterport3D.</p>
+        <p>Qualitative comparison across fisheye, pinhole, and panoramic cameras from the arXiv manuscript.</p>
         <button class="qualitative-image-button" type="button" data-qualitative-open aria-label="Open qualitative reconstruction comparison at full size">
-          <img src="assets/ppt/qualitative-reconstruction.png" alt="Qualitative point-cloud reconstruction comparison of VGGT, Pi3, VGGT-Omega, and R0 for fisheye, pinhole, and panoramic church images.">
+          <img src="assets/ppt/qualitative-reconstruction.png?v=20261206" alt="Qualitative comparison of R0, Pi3, MapAnything, and VGGT across fisheye, pinhole, and panoramic inputs.">
         </button>
       </figure>
       <dialog class="qualitative-lightbox" data-qualitative-dialog aria-label="Full-size qualitative reconstruction comparison">
         <button type="button" data-qualitative-close aria-label="Close full-size image">×</button>
-        <img src="assets/ppt/qualitative-reconstruction.png" alt="Full-size qualitative reconstruction comparison.">
+        <img src="assets/ppt/qualitative-reconstruction.png?v=20261206" alt="Full-size qualitative reconstruction comparison.">
       </dialog>
     </section>
   </main>
   <footer>R0 · Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</footer>
-    <script src="pointcloud-viewer.js?v=20261021-10"></script>
+    <script src="pointcloud-viewer.js?v=20261206"></script>
   <script src="script.js?v=20261128-video"></script>
 </body>
 </html>

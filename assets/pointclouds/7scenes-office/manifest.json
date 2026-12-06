@@ -1,0 +1,84 @@
+{
+  "scene": "Office",
+  "dataset": "7-Scenes Dense",
+  "inputLabel": "input views",
+  "sourceViewCount": 25,
+  "inputViews": [
+    "inputs/0000.webp",
+    "inputs/0001.webp",
+    "inputs/0002.webp",
+    "inputs/0003.webp",
+    "inputs/0004.webp",
+    "inputs/0005.webp",
+    "inputs/0006.webp",
+    "inputs/0007.webp"
+  ],
+  "camera": {
+    "yaw": 2.65,
+    "pitch": -0.23,
+    "distance": 3.5,
+    "target": [
+      0,
+      0,
+      0
+    ]
+  },
+  "normalization": "One rigid orientation and robust uniform scale per prediction for display. Predicted shapes and relative camera poses are unchanged.",
+  "source": {
+    "group": "7scenes-office",
+    "archive": "arXiv qualitative visualization export",
+    "inputHashes": [
+      "3169793d0194360690500dcee0b69b7e1135e7666411319c247bc0865013b557",
+      "1114b9bd4f73126b0ffba8d33ee0a67b5d33c89464a818f860633abc60570266",
+      "95a267c692c461d7ded7e6854a6844b86c52428fefb94ac4b7627130f627356d",
+      "b148c0aef350d9a1a103875d729f8d3e271e079fb0a8df6c4149418a16983459",
+      "254c20f60b9e70b35cb2813fcd79e0d144961def525ebc6e730d6e8e886d6fc0",
+      "77120e092c1a26651bd6a43ce9163e6e6f5e23209acf52f5840a8cfc2ba6ba66",
+      "2ca1f54a9e5292a5c193423d7de55a1950d218f9461668719470e1b49983c5c6",
+      "a8da9adb9ff5ca78a29eae89ee51515e40b9cec504d786fbc4cbe9df612a0a85",
+      "433c06ff6159d11661ef3ddc02936fb2ca2bf5f87d04285cb09b9369233120ec",
+      "a4d7c544bfe2efba4e52b59fb93fac844817d8093b44049024611607395d5ff6",
+      "84a3ff09100742f1d355c3f236c264a07252ded9237b47faf7595cfdcb1fde13",
+      "6c8fa0a83d2daacab1afbdacdd0db87026bc167b0b1078cfd439ac6f2f06b605",
+      "6afc42231415fb9a5ec67398625419d5dcc4fcdb8d8a1d2fb1b76ec27f596a61",
+      "05e9c524feaecd245a5ee70fc2f26b4ea6f7d76d0a87f074a1632389b1fb81fa",
+      "5f99fe569cfde0442bfb55e468dce23b49209af9460376d131ac9d1cc68c12c9",
+      "a2026ea5723c24a3c4321be1f647f20bfd645ea8a4347931b9b3d45361d78662",
+      "1bb3b392f5349a2914b527ca23d7e533637385456c28930e95522b656135d42c",
+      "53ca704c4d3ead8e56ffbfd03bb1829e24b99b60768639a1af33a033b839a221",
+      "1c674d33258d85b2a223e20e682e1d004207c8d0c2c48aa3d4fef186dc8d2b21",
+      "71bc371d25faa8c48e79e6c90d2474ac6ce80cd9498cc3bc197dcf107ea60ed1",
+      "17f5282e9248315f612bad6a33199fb492d4dbd130e23104ab68534dbcbc4329",
+      "d876a1b990b90eefb13eee32aaafb76df14c3838b8f86d01cf2b6541b3667e57",
+      "3651e6bb24ab53b2858662e066aafded67188cd52f1312b672c36d08e1371052",
+      "85032eeb77994e27a6a07cd382c34c271c30e478ef763d12b572faa7e352b765",
+      "d52f3bdac301f3be4df9aaa1c4ea702ffa21694ee09c83d20c9ef7332d4cff1a"
+    ]
+  },
+  "methods": [
+    {
+      "label": "MapAnything",
+      "file": "mpa.bin",
+      "pointCount": 230000,
+      "ours": false
+    },
+    {
+      "label": "Pi3",
+      "file": "pi3.bin",
+      "pointCount": 230000,
+      "ours": false
+    },
+    {
+      "label": "VGGT-Ω",
+      "file": "omega.bin",
+      "pointCount": 230000,
+      "ours": false
+    },
+    {
+      "label": "R0",
+      "file": "r0.bin",
+      "pointCount": 230000,
+      "ours": true
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "scene": "Shopping Arcade",
+  "dataset": "OverMaps-360Cam",
+  "inputLabel": "input views",
+  "sourceViewCount": 28,
+  "inputViews": [
+    "inputs/0000.webp",
+    "inputs/0001.webp",
+    "inputs/0002.webp",
+    "inputs/0003.webp",
+    "inputs/0004.webp",
+    "inputs/0005.webp",
+    "inputs/0006.webp",
+    "inputs/0007.webp"
+  ],
+  "camera": {
+    "yaw": 4.5,
+    "pitch": -0.45,
+    "distance": 3.5,
+    "target": [
+      0,
+      0,
+      0
+    ]
+  },
+  "normalization": "One rigid orientation and robust uniform scale per prediction for display. Predicted shapes and relative camera poses are unchanged.",
+  "source": {
+    "sharedInputManifest": "3a9fb623ca25e41680efeadec62ff9d43f9adf5f5ce79f69cf59d3fdb6eb488a",
+    "frameIndices": [
+      2,
+      6,
+      11,
+      15,
+      20,
+      24,
+      29,
+      33,
+      38,
+      42,
+      46,
+      51,
+      55,
+      60,
+      64,
+      69,
+      73,
+      78,
+      82,
+      86,
+      91,
+      95,
+      100,
+      104,
+      109,
+      113,
+      118,
+      122
+    ],
+    "inputHashes": [
+      "40e164d6b25956f1d4f76bdee24337e97165937d855a60e98d0906ee6411f3f3",
+      "60abdb0c5a484fc6835e3ba929ca73ab021e7372dd36e5950225584c22a6d326",
+      "096c02ec4a8e71cd598011c559216295809ee34ea46a2fdcc1b99c85a19ca0c4",
+      "9c430dfe34e37f8cb25cc6f9e8847c7735436000236511db464ce214e64f5347",
+      "86913d567684c5d960aa7cd76e924a1e7c4617ba454517c8e000cff68e93d1b6",
+      "49789cf83ab7aa9f90f2126e4daab4bc22ff57871dd09c20240218cd50a0be44",
+      "84e942dcb111a88417493c2ffd30a820b507542016c0befb44393db60c0cadc1",
+      "a898bf669fc73036c6795035c8a9902781a4100d8c4149fa16176adfac607f74",
+      "f67786307015def43ac9ebae4ec313729a77b669870ac23605e78977b9cf02cc",
+      "acc55969e48603400a5c805c2cf4c7d66fe3d6272c49f52de64000f98c40b4e3",
+      "58e1df2abc83ec10ef891f192d04db4458640555a428e11c6938bf21192d5588",
+      "338d42af0bd1cf7f96046170310f51966c1ba6dd09fad6dc57fba507974073d3",
+      "ec71283477f4976153805296db2e6273d96a5c6f3b84f52b25e6013ca6706781",
+      "b97709813c1b5599848fa195fb0f6698037fd1c5002bdfcc872a7894583c7f7b",
+      "0146dbf12644f9d8135916d795afeb3222b8bea0a086e8635d860826224d6ff7",
+      "6352ace1ffe894ef25d86eaadc865a5dfd817e3077d5d217469ea5f44bcfdbd8",
+      "58346685824b19815b0e87d41dd17716474f94556e7857db578090de211af82c",
+      "fde8d8954289c4972581e0d7147ae6330a4a6608cc081b15cab4846af91cc68c",
+      "3eb6b9a7bfd7ee49aa8bad299998ee6e61aa1a0f925b4efe46dfbf00caf6ddb1",
+      "3b974037e0a30a9e49bda9a9a9dcce15eba5ac92cb0393c25b14d883cfde8131",
+      "1e38ee12b9d8d99e6b916d915d59674e0085faec92f396a7d387298086617458",
+      "845c727e70416e39f644c685bff2610b55bee57e76e6448284a3bbc45de63150",
+      "b76fcfeeaf626cdc128fb6067d8cca5e1c8374c6cf200fbd6d5095f703fedbaf",
+      "160f0351e59050bb85055353e1f5095a73c3a5c011cb57683fb2e38251038c13",
+      "3c46c45638eac884166e5882da7dfb2ef66a17d9ff1c1ba8098d401d2bd38d54",
+      "627acf19ead5c3a9cebf315179da0eea538326f04c07c3a0bc40c251159c599a",
+      "5d73baffe2f62155e7756d9392c674a05d81357aaef0380fdfb2bfdd8c9d0671",
+      "ea48a4189d710f3ade48d01c9768ce15707d7d729d456c67d401cea6b8b8c7ef"
+    ],
+    "models": [
+      {
+        "model": "MapAnything",
+        "checkpoint": "MapAnything",
+        "checkpointSHA256": "981f060c64664dff3272b5f5a823d350abe71a2f144444db4cfc325f3ed5a3a0",
+        "processedHW": [
+          518,
+          518
+        ]
+      },
+      {
+        "model": "Pi3",
+        "checkpoint": "model.safetensors",
+        "checkpointSHA256": "33580e4702ac671558aedeab1148fd08118f7ce45bdbeb99f3e3cf340062875d",
+        "processedHW": [
+          518,
+          518
+        ]
+      },
+      {
+        "model": "VGGT-Ω",
+        "checkpoint": "vggt_omega_1b_416_reproduce.pt",
+        "checkpointSHA256": "e900833330eb0e570e10543e6108d0dd704fa7c8dbc32738a645987875298896",
+        "processedHW": [
+          416,
+          416
+        ]
+      },
+      {
+        "model": "R0",
+        "note": "Same R0 archive used in the demo",
+        "source": "Archived reconstruction used in the demo"
+      }
+    ]
+  },
+  "methods": [
+    {
+      "label": "MapAnything",
+      "file": "mpa.bin",
+      "pointCount": 230000,
+      "ours": false
+    },
+    {
+      "label": "Pi3",
+      "file": "pi3.bin",
+      "pointCount": 230000,
+      "ours": false
+    },
+    {
+      "label": "VGGT-Ω",
+      "file": "omega.bin",
+      "pointCount": 230000,
+      "ours": false
+    },
+    {
+      "label": "R0",
+      "file": "r0.bin",
+      "pointCount": 230000,
+      "ours": true
+    }
+  ]
+}

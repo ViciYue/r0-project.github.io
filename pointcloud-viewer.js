@@ -2,7 +2,7 @@
   const root = document.querySelector('[data-pointcloud-viewer]');
   if (!root) return;
 
-  const canvas = root.querySelector('[data-pointcloud-canvas]');
+  let canvas = root.querySelector('[data-pointcloud-canvas]');
   const loading = root.querySelector('[data-pointcloud-loading]');
   const loadingText = loading?.querySelector('span');
   const error = root.querySelector('[data-pointcloud-error]');
@@ -23,7 +23,7 @@
     sceneButtons.forEach((button) => button.setAttribute('aria-pressed', String(button === requestedSceneButton)));
   }
 
-  const gl = canvas.getContext('webgl2', {
+  let gl = canvas.getContext('webgl2', {
     alpha: false,
     antialias: true,
     depth: true,
@@ -35,11 +35,18 @@
     powerPreference: 'high-performance',
   });
 
+  let software = null;
   if (!gl) {
-    loading?.classList.add('is-complete');
-    if (error) error.hidden = false;
-    return;
+    try {
+      software = new window.R0SoftwarePointCloudRenderer(canvas);
+    } catch (reason) {
+      loading?.classList.add('is-complete');
+      if (error) { error.hidden = false; error.title = String(reason); }
+      root.dataset.loaded = 'error';
+      return;
+    }
   }
+  root.dataset.renderer = gl ? 'webgl' : 'canvas2d';
 
   const DEFAULT_CAMERA = Object.freeze({
     yaw: -0.72,
@@ -243,6 +250,10 @@
     const rects = panelRects(width, height);
     const eye = cameraEye();
     const view = lookAt(eye, camera.target, [0, -1, 0]);
+    if (software) {
+      software.draw(clouds, view, rects);
+      return;
+    }
     const pointSize = Math.max(1.2, Math.min(window.devicePixelRatio || 1, 1.5) * 1.12);
 
     gl.enable(gl.SCISSOR_TEST);
@@ -325,19 +336,23 @@
   async function fetchCloud(baseUrl, method, completed, total) {
     const cloudUrl = new URL(method.file, baseUrl);
     cloudUrl.search = baseUrl.search;
-    const response = await fetch(cloudUrl);
+    const response = await fetch(cloudUrl, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`${method.label}: HTTP ${response.status}`);
     const data = await response.arrayBuffer();
     if (data.byteLength !== method.pointCount * 16) {
       throw new Error(`${method.label}: invalid point-cloud payload.`);
     }
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    let buffer = null;
+    if (gl) {
+      buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    }
     completed.count += 1;
     updateLoading(completed.count, total);
     return {
       buffer,
+      data,
       count: method.pointCount,
       label: method.label,
       pitchRadians: (Number(method.pitchDegrees) || 0) * Math.PI / 180,
@@ -353,23 +368,30 @@
     initialized = true;
 
     try {
-      program = createProgram();
-      positionLocation = gl.getAttribLocation(program, 'aPosition');
-      colorLocation = gl.getAttribLocation(program, 'aColor');
-      projectionLocation = gl.getUniformLocation(program, 'uProjection');
-      viewLocation = gl.getUniformLocation(program, 'uView');
-      pointSizeLocation = gl.getUniformLocation(program, 'uPointSize');
-      pitchLocation = gl.getUniformLocation(program, 'uPitchRadians');
-      yawLocation = gl.getUniformLocation(program, 'uYawRadians');
-      scaleLocation = gl.getUniformLocation(program, 'uModelScale');
-      rollLocation = gl.getUniformLocation(program, 'uRollRadians');
-      verticalFlipLocation = gl.getUniformLocation(program, 'uVerticalFlip');
+      if (gl) {
+        try {
+          program = createProgram();
+          positionLocation = gl.getAttribLocation(program, 'aPosition');
+          colorLocation = gl.getAttribLocation(program, 'aColor');
+          projectionLocation = gl.getUniformLocation(program, 'uProjection');
+          viewLocation = gl.getUniformLocation(program, 'uView');
+          pointSizeLocation = gl.getUniformLocation(program, 'uPointSize');
+          pitchLocation = gl.getUniformLocation(program, 'uPitchRadians');
+          yawLocation = gl.getUniformLocation(program, 'uYawRadians');
+          scaleLocation = gl.getUniformLocation(program, 'uModelScale');
+          rollLocation = gl.getUniformLocation(program, 'uRollRadians');
+          verticalFlipLocation = gl.getUniformLocation(program, 'uVerticalFlip');
+        } catch (reason) {
+          console.warn('Using software point-cloud rendering:', reason);
+          activateSoftware();
+        }
+      }
 
       await loadScene(manifestUrl, currentScene);
     } catch (reason) {
       console.error('Point-cloud viewer failed:', reason);
       loading?.classList.add('is-complete');
-      if (error) error.hidden = false;
+      showSceneError(reason);
       root.dataset.loaded = 'error';
     }
   }
@@ -383,7 +405,7 @@
     loading?.classList.remove('is-complete');
 
     try {
-      const manifestResponse = await fetch(nextManifestUrl);
+      const manifestResponse = await fetch(nextManifestUrl, { cache: 'no-cache' });
       if (!manifestResponse.ok) throw new Error(`Manifest: HTTP ${manifestResponse.status}`);
       const manifest = await manifestResponse.json();
       const baseUrl = new URL(nextManifestUrl, window.location.href);
@@ -394,10 +416,10 @@
         manifest.methods.map((method) => fetchCloud(baseUrl, method, completed, manifest.methods.length))
       );
       if (request !== sceneRequest) {
-        nextClouds.forEach((cloud) => gl.deleteBuffer(cloud.buffer));
+        nextClouds.forEach((cloud) => gl?.deleteBuffer(cloud.buffer));
         return;
       }
-      clouds.forEach((cloud) => gl.deleteBuffer(cloud.buffer));
+      clouds.forEach((cloud) => gl?.deleteBuffer(cloud.buffer));
       clouds = nextClouds;
       manifestUrl = nextManifestUrl;
       root.dataset.scene = sceneName;
@@ -412,65 +434,95 @@
       if (request !== sceneRequest) return;
       console.error('Point-cloud scene failed:', reason);
       loading?.classList.add('is-complete');
-      if (error) error.hidden = false;
+      showSceneError(reason);
       root.dataset.loaded = 'error';
     }
   }
 
-  canvas.addEventListener('contextmenu', (event) => event.preventDefault());
-
-  canvas.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 && event.button !== 2) return;
-    canvas.setPointerCapture(event.pointerId);
-    drag = {
-      id: event.pointerId,
-      x: event.clientX,
-      y: event.clientY,
-      mode: event.button === 2 || event.shiftKey ? 'pan' : 'rotate',
-    };
-    canvas.classList.add('is-dragging');
-  });
-
-  canvas.addEventListener('pointermove', (event) => {
-    if (!drag || drag.id !== event.pointerId) return;
-    const dx = event.clientX - drag.x;
-    const dy = event.clientY - drag.y;
-    drag.x = event.clientX;
-    drag.y = event.clientY;
-
-    if (drag.mode === 'rotate') {
-      camera.yaw -= dx * 0.006;
-      camera.pitch = Math.max(-1.32, Math.min(1.32, camera.pitch - dy * 0.006));
-    } else {
-      const eye = cameraEye();
-      const forward = normalize(subtract(camera.target, eye));
-      const right = normalize(cross(forward, [0, -1, 0]));
-      const screenUp = normalize(cross(right, forward));
-      const amount = camera.distance * 0.00125;
-      for (let axis = 0; axis < 3; axis += 1) {
-        camera.target[axis] += right[axis] * -dx * amount + screenUp[axis] * dy * amount;
-      }
-    }
-    requestDraw();
-  });
-
-  function endDrag(event) {
-    if (!drag || drag.id !== event.pointerId) return;
-    drag = null;
-    canvas.classList.remove('is-dragging');
+  function showSceneError(reason) {
+    if (!error) return;
+    error.hidden = false;
+    error.textContent = window.location.protocol === 'file:'
+      ? 'Open this page through a local web server to load the interactive scenes.'
+      : 'This scene could not be loaded. Select the scene again to retry.';
+    error.title = String(reason?.message || reason);
   }
 
-  canvas.addEventListener('pointerup', endDrag);
-  canvas.addEventListener('pointercancel', endDrag);
-
-  canvas.addEventListener('wheel', (event) => {
-    event.preventDefault();
-    camera.distance *= Math.exp(event.deltaY * 0.0011);
-    camera.distance = Math.max(1.35, Math.min(11, camera.distance));
+  function activateSoftware() {
+    if (software) return;
+    const previous = canvas;
+    canvas = previous.cloneNode(false);
+    previous.replaceWith(canvas);
+    gl = null;
+    software = new window.R0SoftwarePointCloudRenderer(canvas);
+    root.dataset.renderer = 'canvas2d';
+    bindCanvasControls();
+    resizeObserver.unobserve(previous);
+    resizeObserver.observe(canvas);
     requestDraw();
-  }, { passive: false });
+  }
 
-  canvas.addEventListener('dblclick', resetCamera);
+  function bindCanvasControls() {
+    canvas.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault();
+      activateSoftware();
+    });
+    canvas.addEventListener('contextmenu', (event) => event.preventDefault());
+
+    canvas.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 && event.button !== 2) return;
+      canvas.setPointerCapture(event.pointerId);
+      drag = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        mode: event.button === 2 || event.shiftKey ? 'pan' : 'rotate',
+      };
+      canvas.classList.add('is-dragging');
+    });
+
+    canvas.addEventListener('pointermove', (event) => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+
+      if (drag.mode === 'rotate') {
+        camera.yaw -= dx * 0.006;
+        camera.pitch = Math.max(-1.32, Math.min(1.32, camera.pitch - dy * 0.006));
+      } else {
+        const eye = cameraEye();
+        const forward = normalize(subtract(camera.target, eye));
+        const right = normalize(cross(forward, [0, -1, 0]));
+        const screenUp = normalize(cross(right, forward));
+        const amount = camera.distance * 0.00125;
+        for (let axis = 0; axis < 3; axis += 1) {
+          camera.target[axis] += right[axis] * -dx * amount + screenUp[axis] * dy * amount;
+        }
+      }
+      requestDraw();
+    });
+
+    function endDrag(event) {
+      if (!drag || drag.id !== event.pointerId) return;
+      drag = null;
+      canvas.classList.remove('is-dragging');
+    }
+
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    canvas.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      camera.distance *= Math.exp(event.deltaY * 0.0011);
+      camera.distance = Math.max(1.35, Math.min(11, camera.distance));
+      requestDraw();
+    }, { passive: false });
+
+    canvas.addEventListener('dblclick', resetCamera);
+  }
+  bindCanvasControls();
   resetButton?.addEventListener('click', resetCamera);
 
   sceneButtons.forEach((button) => {

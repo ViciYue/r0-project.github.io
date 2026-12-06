@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="R0 reconstructs 3D geometry from arbitrary central-camera images without poses or calibration.">
   <title>R0: Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</title>
-  <link rel="stylesheet" href="styles.css?v=20261206">
+  <link rel="stylesheet" href="styles.css?v=20261206-polish">
 </head>
 <body>
   <main>
@@ -44,7 +44,7 @@
         <div class="abstract-body">
           <figure class="abstract-radar">
             <img src="assets/ppt/multitask-radar.png?v=arxiv-20261128" alt="Multi-task comparison of R0, Pi3, VGGT-Omega, and MapAnything.">
-            <figcaption>Multi-task comparison from the arXiv teaser; higher is better.</figcaption>
+
           </figure>
           <div class="abstract-copy">
             <p>Feed-forward 3D reconstruction models increasingly recover scene geometry and camera poses from images, yet their generalization across camera projections remains limited. We present R0, a unified feed-forward model for arbitrary central cameras, including pinhole, fisheye, and panoramic cameras. R0 uses viewing rays and radial distances as a shared geometric representation across projections. Ray-Conditioned Encoding predicts ray and support fields to resample local observations into canonical angular neighborhoods. Geometry-Guided Decoding uses an initial reconstruction to guide feature interactions through estimated 3D relations, and a ray-radial head predicts the final geometry. Trained on 31 data sources, R0 is evaluated on dense reconstruction, camera pose estimation, monocular depth, and video depth, with additional analyses of heterogeneous-camera inputs and cross-projection consistency. R0 substantially improves non-pinhole geometry while remaining competitive on pinhole benchmarks. On FIORD, it raises pose AUC@30° from 44.401 for the strongest compared general-purpose baseline to 87.052. Controlled ablations under a matched training budget support the benefits of ray-conditioned encoding and geometry-guided decoding beyond mixed-camera fine-tuning. These results demonstrate strong geometric reconstruction across diverse cameras within a single feed-forward model.</p>
@@ -61,10 +61,6 @@
         <source src="assets/demo.mp4?v=86c51b9d" type="video/mp4">
         Your browser does not support embedded video. <a href="assets/demo.mp4?v=86c51b9d">Download the demo</a>.
       </video>
-      <p>Full 50-second demo: reconstruction from fisheye, panoramic, pinhole, and mixed-camera inputs.
-        Use the playback controls to pause, seek, or view fullscreen.
-        <a href="assets/demo.mp4?v=86c51b9d" download>Download video (1080p)</a>.
-      </p>
     </section>
 
     <section class="interactive-visualization page-width" aria-labelledby="visualization-title">
@@ -115,17 +111,24 @@
       </div>
     </section>
 
+    <section class="method-overview page-width" aria-labelledby="method-title">
+      <div class="section-heading">
+        <h2 id="method-title">HOW R0 WORKS</h2>
+      </div>
+      <img src="assets/ppt/pipeline.png?v=20261206" alt="R0 architecture: ray-conditioned encoding with an Auxiliary Ray Predictor and Ray Canonical Sampling, followed by geometry-guided decoding and reconstruction heads." loading="lazy" decoding="async" width="2400" height="1033">
+    </section>
+
     <section class="results-section page-width" aria-labelledby="results-title">
       <div class="section-heading reveal">
         <h2 id="results-title">RESULTS</h2>
         <p>R0 delivers its largest gains under fisheye, panoramic, and heterogeneous camera settings while preserving strong pinhole performance.</p>
       </div>
       <div class="key-results reveal">
-        <div><strong>+96.1%</strong><span>FIORD Pose AUC@30°</span></div>
-        <div><strong>−84.9%</strong><span>Matterport3D Completeness Error</span></div>
-        <div><strong>+36.4%</strong><span>ScanNet++ Pose AUC@30°</span></div>
+        <div><strong>96.1%</strong><span>FIORD<br>Pose AUC@30° gain</span></div>
+        <div><strong>84.9%</strong><span>Matterport3D<br>Completeness error reduction</span></div>
+        <div><strong>36.4%</strong><span>ScanNet++<br>Pose AUC@30° gain</span></div>
       </div>
-      <p class="key-results-note reveal">Relative changes from the best baseline in each arXiv table. Bold: best; underline: second best (including ties).</p>
+      <p class="key-results-note reveal">Relative to the strongest baseline for each metric. Bold: best; underline: second best (including ties).</p>
       <div class="result-tables reveal" data-results-carousel>
         <div class="results-nav" role="tablist" aria-label="Result tables">
           <button type="button" role="tab" aria-selected="true" aria-controls="result-reconstruction" data-result-tab="0">Reconstruction</button>
@@ -250,21 +253,10 @@
           <button type="button" aria-label="Next result table" data-result-next>›</button>
         </div>
       </div>
-      <figure class="qualitative-result reveal">
-        <h3>Qualitative Reconstruction</h3>
-        <p>Qualitative comparison across fisheye, pinhole, and panoramic cameras from the arXiv manuscript.</p>
-        <button class="qualitative-image-button" type="button" data-qualitative-open aria-label="Open qualitative reconstruction comparison at full size">
-          <img src="assets/ppt/qualitative-reconstruction.png?v=20261206" alt="Qualitative comparison of R0, Pi3, MapAnything, and VGGT across fisheye, pinhole, and panoramic inputs.">
-        </button>
-      </figure>
-      <dialog class="qualitative-lightbox" data-qualitative-dialog aria-label="Full-size qualitative reconstruction comparison">
-        <button type="button" data-qualitative-close aria-label="Close full-size image">×</button>
-        <img src="assets/ppt/qualitative-reconstruction.png?v=20261206" alt="Full-size qualitative reconstruction comparison.">
-      </dialog>
     </section>
   </main>
   <footer>R0 · Feed-Forward 3D Reconstruction for Arbitrary Central Cameras</footer>
     <script src="pointcloud-viewer.js?v=20261206"></script>
-  <script src="script.js?v=20261128-video"></script>
+  <script src="script.js?v=20261206-polish"></script>
 </body>
 </html>

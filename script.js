@@ -1,14 +1,4 @@
 (() => {
-  const qualitativeDialog = document.querySelector('[data-qualitative-dialog]');
-  const qualitativeOpen = document.querySelector('[data-qualitative-open]');
-  const qualitativeClose = document.querySelector('[data-qualitative-close]');
-
-  qualitativeOpen?.addEventListener('click', () => qualitativeDialog?.showModal());
-  qualitativeClose?.addEventListener('click', () => qualitativeDialog?.close());
-  qualitativeDialog?.addEventListener('click', (event) => {
-    if (event.target === qualitativeDialog) qualitativeDialog.close();
-  });
-
   const results = document.querySelector('[data-results-carousel]');
   if (!results) return;
 

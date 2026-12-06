@@ -6,7 +6,7 @@ Official project page for **R0: Feed-Forward 3D Reconstruction for Arbitrary Cen
 - Source code: <https://github.com/AutoLab-SAI-SJTU/R0>
 - Checkpoint: <https://huggingface.co/CristinaVici/R0>
 
-The site is a build-free static page. It includes the paper overview, a reconstruction demo video, interactive point-cloud comparisons, qualitative results, and quantitative result tables.
+The site is a build-free static page. It includes the paper overview, a reconstruction demo video, interactive point-cloud comparisons, the method diagram, and quantitative result tables.
 
 The reconstruction video is available at `#demo` with native playback controls,
 including seeking and fullscreen. The MP4 is served from this site, independently
